@@ -6,14 +6,40 @@ from collections.abc import Callable
 from typing import Any
 
 from dsm_project.algorithms.linear import BatchLinearRegressor
+from dsm_project.algorithms.student.clustering import DBSCAN, KMeans
+from dsm_project.algorithms.student.decomposition import PCA
+from dsm_project.algorithms.student.ensembles import (
+    GradientBoostingRegressor,
+    RandomForestClassifier,
+    RandomForestRegressor,
+)
+from dsm_project.algorithms.student.linear_models import (
+    LinearRegressor,
+    SoftmaxClassifier,
+)
+from dsm_project.algorithms.student.neighbors import KNNClassifier, KNNRegressor
+from dsm_project.algorithms.student.neural_networks import NeuralClassifier
+from dsm_project.algorithms.student.trees import CARTClassifier, CARTRegressor
 
 EstimatorFactory = Callable[..., Any]
 
-# The transparent linear regressor is the completed exemplar. Students add
-# reviewed implementations here; trusted-library references do not belong in
-# this mapping.
+# The batch-linear example is inherited. The remaining entries are direct
+# project implementations with AI assistance documented in the repository.
 STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
+    "linear_regression": LinearRegressor,
+    "logistic_regression": SoftmaxClassifier,
+    "neural_network": NeuralClassifier,
+    "knn_classifier": KNNClassifier,
+    "knn_regressor": KNNRegressor,
+    "cart_classifier": CARTClassifier,
+    "cart_regressor": CARTRegressor,
+    "random_forest_classifier": RandomForestClassifier,
+    "random_forest_regressor": RandomForestRegressor,
+    "gradient_boosting": GradientBoostingRegressor,
+    "pca": PCA,
+    "kmeans": KMeans,
+    "dbscan": DBSCAN,
 }
 
 

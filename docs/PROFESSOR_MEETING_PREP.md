@@ -1,5 +1,9 @@
 # Professor meeting prep
 
+Historical November preparation. The owner supplied a December 15 deadline
+and confirmed there is no oral defense. The [final handoff](../FINAL_HANDOFF.md)
+supersedes the earlier milestone and authorship questions below.
+
 Football Intelligence Engine uses previous Premier League results to compare
 two clubs, predict signed goal difference and estimate three-way probabilities.
 Six complete openfootball seasons provide daily dates, scores and consistent

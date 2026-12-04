@@ -1,5 +1,30 @@
 # Development progress
 
+## December 4 final rubric sprint
+
+- Verified the public origin, existing issues #7–10, and open draft PR #11.
+  Created the final rubric branch from the up-to-date soccer foundation.
+- Implemented and registered the ten required algorithm families. Ran
+  real expanding validation with trusted controls and retained negative
+  findings. The provisional local product now uses project softmax and ridge.
+- Rehearsal and held-out code are separate from the development downloader.
+  Only fixture and validation dry runs are authorized for this sprint.
+- Ran all nine case studies from clean kernels and exported the selection
+  figure. The full estimator comparison retains 28 fixed candidates,
+  two additional stochastic seeds, and Elo/form ablations.
+- Exercised the project bundle, compatible recovery, reference rollback
+  and headless Chrome. Generated a real screenshot and structured logs.
+- Re-downloaded six development files only. The closed 2024–25 path was
+  tested with a mocked download. The real dry run used 2023–24.
+- [Final handoff](FINAL_HANDOFF.md) supersedes the November checkpoint.
+- Full local verification passed 178 tests. The integration branch is
+  pushed with [stacked draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
+- The fresh clone reproduced candidate version
+  `football-project-v1-868c65d0c070`. Quality checks for pushes and the PR,
+  plus the template container health check, passed at `0ff90b9`.
+
+## November foundation sprint
+
 - Found the existing course template on `main` with a clean working tree and
   the intended GitHub origin. The restricted shell could not verify GitHub
   CLI auth. The authorized connection verified the repository and login.

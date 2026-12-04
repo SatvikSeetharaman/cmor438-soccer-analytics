@@ -16,7 +16,7 @@ def main() -> None:
     """Run the historical matchup path and a reversible artifact incident."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--artifact", type=Path, default=Path("artifacts/football-reference")
+        "--artifact", type=Path, default=Path("artifacts/football-project")
     )
     artifact = parser.parse_args().artifact
     configure_logging()

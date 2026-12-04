@@ -7,6 +7,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.request import urlopen
 
 import pandas as pd
 
@@ -56,6 +57,15 @@ def source_url(config: ProjectConfig, season: str) -> str:
     )
 
 
+def fetch_fixture_file(url: str) -> bytes:
+    """Read one pinned public fixture file with a fixed time and size budget."""
+    with urlopen(url, timeout=20) as response:
+        content = response.read(1_000_001)
+    if len(content) > 1_000_000:
+        raise ValueError("Fixture file exceeds the 1 MB budget")
+    return content
+
+
 def parse_season(content: bytes, season: str) -> pd.DataFrame:
     """Normalize a complete season and reject missing or inconsistent fixtures."""
     rows = []
@@ -65,11 +75,13 @@ def parse_season(content: bytes, season: str) -> pd.DataFrame:
             raise ValueError(f"Unexpected fixture date in {season}: {day}")
         teams = [fixture[key].strip().removesuffix(" FC") for key in ("team1", "team2")]
         home, away = (ALIASES.get(team, team) for team in teams)
-        score = fixture.get("score", {}).get("ft", [])
+        score_data = fixture.get("score")
+        score = score_data.get("ft") if isinstance(score_data, dict) else None
         if (
             not home
             or not away
             or home == away
+            or not isinstance(score, list)
             or len(score) != 2
             or any(type(goals) is not int or goals < 0 for goals in score)
         ):

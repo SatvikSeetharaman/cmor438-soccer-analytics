@@ -1,25 +1,30 @@
-# Model card
+# Historical matchup candidate model card
 
-The local artifact contains scikit-learn multinomial logistic regression
-(C=0.1) and ridge regression (α=10). Both use standardization fit on the
-training partition. The reference demonstration uses 1,140 training matches,
-from 2019–20 through 2021–22. The version, exact feature and class order,
-configuration fingerprint, package version and six archive checksums are
-available through `GET /model`. Rebuild with `scripts/run_football.py`.
+The bundle contains project multinomial softmax and ridge estimators, each
+wrapped in a standardization pipeline. The software stores fitted parameters
+and feature order in a trusted local serialized bundle and publishes its
+version, provenance, hyperparameters, validation metrics and training cutoff
+through /model.
 
-The demo accepts dates in 2022–23 and 2023–24. Pre-match feature values come
-from earlier dates. The model choice uses validation evidence in hindsight.
-The expanding run fits a newer model for the second fold. Its 2023–24 scores
-are comparison evidence and describe a different fit from the local
-historical bundle. The choice favors strong simple reference candidates before
-student implementations are reviewed. The separate heads can imply slightly
-different intuitions about goals and outcomes.
+## Fit and intended use
 
-See the [validation report](VALIDATION_RESULTS.md) for retained models, fold
-sizes, metrics, uncertainty and diagnostics. Positional class probabilities
-use the order away, draw, home. Draw was never the argmax for the selected
-reference in either fold. Confidence reliability changes between years and
-sparse club evidence is small. Historical profiles omit injuries, sub-league
-form and calendar-time decay. The model is exploratory and provides no live
-decision guarantee. No final-test opening or student-model promotion took
-place. See the [operations guide](OPERATIONS.md) for monitoring and rollback.
+The historical bundle fits 1,140 fixtures from 2019–20 to 2021–22. It
+serves 2022–23 and 2023–24 dates to historical analysts. Training ends before
+the earliest supported date. The 2023–24 expansion-fold comparison in the
+research report uses a later fit than the dashboard. The final protocol
+calls for a separate refit through 2023–24 after owner approval.
+
+Softmax minimizes mean negative log likelihood plus one half of 0.01 times
+the squared weight norm. Ridge minimizes the sum of squared errors plus
+10 times the squared weight norm. Both intercepts are unpenalized. The two
+heads are fit separately and can convey different aspects of a matchup.
+
+## Evidence, limitations and promotion
+
+Forecasting and reliability measures are on historical validation only.
+Draw was never the argmax in either fold. The neutral startup profile and
+sparse Premier League histories are limited proxies for promoted clubs.
+Without lineups, injuries and event data, the scores omit important context.
+The status is a local validation candidate pending genuine personal review
+and held-out evidence. The reference artifact is the documented rollback
+target. [Validation evidence](PROJECT_VALIDATION.md) · [Operations](OPERATIONS.md)

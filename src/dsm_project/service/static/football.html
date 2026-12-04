@@ -5,12 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Football Intelligence Engine</title>
 <style>
-  :root { font: 16px/1.5 system-ui, sans-serif; color: #102720; background: #eff4ef; }
+  :root { font: 16px/1.5 system-ui, sans-serif; color: #102720; background: #ecf3ee; }
   body { margin: 0; }
   main { max-width: 900px; margin: auto; padding: 3rem 1.25rem; }
   h1 { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.06; margin: .5rem 0; }
   h2 { font-size: 1.25rem; }
-  header p, #identity, #limitation { color: #415b52; }
+  header { background: #123d32; color: #fff; border-radius: 12px; padding: 1.65rem; }
+  header p { color: #cce9d9; margin: .45rem 0; }
+  #identity, #limitation, .muted { color: #415b52; }
   section, form { background: #fff; border: 1px solid #cadbd0; border-radius: 12px;
     padding: 1.25rem; margin: 1.25rem 0; }
   .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); }
@@ -21,18 +23,28 @@
   button:disabled { opacity: .55; cursor: wait; }
   :focus-visible { outline: 3px solid #b46222; outline-offset: 2px; }
   .probabilities strong { font-size: 1.6rem; display: block; }
+  .probabilities > div { background: #eff6f1; border-radius: 8px; padding: .75rem; }
   meter { width: 100%; height: 1rem; accent-color: #16553e; }
   table { width: 100%; border-collapse: collapse; text-align: right; }
   th, td { padding: .45rem .2rem; border-bottom: 1px solid #cadbd0; }
   tr > :first-child { text-align: left; }
   a { color: #16553e; }
   #message { min-height: 1.5rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; overflow-wrap: anywhere; }
+  summary { font-weight: 650; cursor: pointer; }
+  @media (max-width: 460px) {
+    main { padding-top: 1rem; }
+    dl { grid-template-columns: 1fr; }
+    dd { margin-bottom: .4rem; }
+  }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <p>Premier League historical analysis</p>
+    <p>Premier League · Historical analysis</p>
     <h1>Football Intelligence Engine</h1>
     <p>Compare two teams using results from before the selected date.</p>
   </header>
@@ -55,13 +67,31 @@
     </div>
     <p>Predicted goal difference (home minus away) <strong id="difference"></strong></p>
     <h2>Prior team form</h2>
+    <p class="muted">Scoring, conceding and points use up to five earlier league matches.
+      Elo summarizes strength from earlier results.</p>
     <table>
       <thead><tr><th scope="col">Measure</th><th scope="col" id="home-name"></th><th scope="col" id="away-name"></th></tr></thead>
       <tbody id="profiles"></tbody>
     </table>
     <p id="identity"></p>
   </section>
-  <p id="limitation"></p>
+  <section aria-labelledby="model-title">
+    <h2 id="model-title">Model and evidence</h2>
+    <dl>
+      <dt>Model</dt><dd id="model-name">Loading model metadata…</dd>
+      <dt>Training through</dt><dd id="train-through">—</dd>
+    </dl>
+    <p id="validation"></p>
+    <p id="limitation"></p>
+    <details>
+      <summary>How to read the estimates</summary>
+      <p>Probabilities describe the three possible outcomes. A draw can have a
+        meaningful probability while another outcome has the largest probability.</p>
+      <p>The goal-difference model estimates the average signed margin separately.
+        A negative value favors the away side. Analysis is limited to supported
+        historical dates and can include hypothetical pairings.</p>
+    </details>
+  </section>
   <a href="/docs">Interactive API documentation</a>
 </main>
 <script>
@@ -136,10 +166,21 @@
   Promise.all([json("/teams"), json("/model")]).then(([catalog, model]) => {
     seasons = catalog;
     el("season").replaceChildren(...Object.keys(seasons).map(season => new Option(season, season)));
+    el("model-name").textContent = model.model_name;
+    el("train-through").textContent = model.train_through;
+    if (model.validation) {
+      const metrics = model.validation;
+      el("validation").textContent = metrics.season + " validation · Log loss " +
+        metrics.log_loss.toFixed(3) + " · Goal-difference MAE " +
+        metrics.goal_difference_mae.toFixed(3) + " goals";
+    }
     el("limitation").textContent = model.provenance + ". " + model.limitations;
     setSeason();
     button.disabled = false;
-  }).catch(error => { el("message").textContent = error.message; });
+  }).catch(error => {
+    el("message").textContent = error.message;
+    el("model-name").textContent = "Metadata unavailable";
+  });
 </script>
 </body>
 </html>

@@ -4,13 +4,16 @@ import json
 from datetime import date, timedelta
 from hashlib import sha256
 from itertools import permutations
+from pathlib import Path
+from runpy import run_path
 
+import numpy as np
 import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 from pandas.testing import assert_frame_equal
 
-from dsm_project.artifacts.football import train_demo
+from dsm_project.artifacts.football import FootballCandidate, train_demo
 from dsm_project.config import load_config
 from dsm_project.data import load_project_dataset
 from dsm_project.data.football_features import (
@@ -21,6 +24,7 @@ from dsm_project.data.football_features import (
 )
 from dsm_project.data.openfootball import parse_season, source_url
 from dsm_project.experiments.football import validation_folds
+from dsm_project.experiments.project_models import candidate_catalog, fit_and_score
 from dsm_project.experiments.team_profiles import team_season_profiles
 from dsm_project.service import create_app
 
@@ -142,7 +146,13 @@ def test_final_season_is_excluded_and_folds_are_strictly_ordered() -> None:
         assert train.date.max() < validation.date.min()
 
 
-def test_fit_serialize_and_serve_offline(tmp_path, caplog) -> None:
+@pytest.mark.parametrize("project_candidate", [False, True])
+def test_fit_serialize_and_serve_offline(
+    tmp_path,
+    caplog,
+    monkeypatch,
+    project_candidate,
+) -> None:
     source = load_config("configs/football.toml")
     config_path = tmp_path / "configs" / "football.toml"
     config_path.parent.mkdir()
@@ -160,7 +170,12 @@ def test_fit_serialize_and_serve_offline(tmp_path, caplog) -> None:
         }
     (archive / "manifest.json").write_text(json.dumps({"files": files}))
     dataset = load_project_dataset(config)
-    artifact = train_demo(dataset, config, tmp_path / "artifact")
+    artifact = train_demo(
+        dataset,
+        config,
+        tmp_path / "artifact",
+        project_candidate=project_candidate,
+    )
     with TestClient(create_app(artifact)) as client:
         payload = {"home": "Team 1", "away": "Team 2", "date": "2022-08-02"}
         result = client.post("/predict", json=payload)
@@ -169,6 +184,9 @@ def test_fit_serialize_and_serve_offline(tmp_path, caplog) -> None:
         assert sum(prediction["probabilities"].values()) == pytest.approx(1)
         assert prediction["request_id"] == result.headers["X-Request-ID"]
         assert len(prediction["home_profile"]) == 5
+        assert prediction["artifact_version"].startswith(
+            "football-project" if project_candidate else "football-reference"
+        )
         assert (
             client.post("/predict", json={**payload, "date": "2024-08-02"}).status_code
             == 422
@@ -184,7 +202,76 @@ def test_fit_serialize_and_serve_offline(tmp_path, caplog) -> None:
             )
             == 2
         )
+        if project_candidate:
+            monkeypatch.setattr(
+                FootballCandidate,
+                "predict_proba",
+                lambda _self, _features: np.array([[0.25, np.nan, 0.75]]),
+            )
+            invalid = client.post("/predict", json=payload)
+            assert invalid.status_code == 500
+            assert invalid.headers["X-Request-ID"]
     with (archive / "2022-23.json").open("ab") as stream:
         stream.write(b" ")
     with pytest.raises(ValueError, match="checksum"):
         create_app(artifact)
+
+
+def test_preprocessing_ignores_holdout_values() -> None:
+    config = load_config("configs/football.toml")
+    development = synthetic_development(config)
+    _, train, holdout = next(validation_folds(build_features(development), config))
+    holdout = holdout.assign(home_elo=holdout.home_elo + 1_000_000)
+    model, predictions, metrics = fit_and_score(
+        candidate_catalog(438, len(train))["project_softmax"], train, holdout, 438
+    )
+    np.testing.assert_allclose(
+        model.named_steps["scale"].mean_, train[list(FEATURES)].mean()
+    )
+    np.testing.assert_allclose(predictions.sum(axis=1), 1)
+    assert metrics["classwise"]["draw"]["observed"] > 0
+    with pytest.raises(ValueError, match="must precede"):
+        fit_and_score(
+            candidate_catalog(438, len(train))["project_softmax"], holdout, train, 438
+        )
+
+
+def synthetic_development(config) -> pd.DataFrame:
+    """Build the complete configured archive without network or actual match data."""
+    return pd.concat(
+        [
+            parse_season(
+                json.dumps({"matches": synthetic_season(int(season[:4]))}).encode(),
+                season,
+            )
+            for season in config.dataset["seasons"]
+        ],
+        ignore_index=True,
+    )
+
+
+def test_sealed_protocol_rehearsal_never_fetches(monkeypatch) -> None:
+    script = Path(__file__).resolve().parents[1] / "scripts/evaluate_final_football.py"
+    partition = run_path(str(script))["evaluation_partition"]
+    config = load_config("configs/football.toml")
+    development = synthetic_development(config)
+    calls = []
+
+    def fixture_only(url: str) -> bytes:
+        calls.append(url)
+        return json.dumps({"matches": synthetic_season(2024)}).encode()
+
+    monkeypatch.setitem(partition.__globals__, "fetch_fixture_file", fixture_only)
+    with pytest.raises(ValueError, match="requires"):
+        partition(development, config, confirmation="yes")
+    _, validation, rehearsal = partition(development, config, confirmation=None)
+    assert rehearsal["stage"] == "development rehearsal"
+    assert set(validation.season) == {"2023-24"}
+    assert calls == []
+    train, mock_final, provenance = partition(
+        development, config, confirmation="2024-25"
+    )
+    assert len(calls) == 1 and "/2024-25/" in calls[0]
+    assert len(mock_final) == 380 and len(train) == 1900
+    assert train.date.max() < mock_final.date.min()
+    assert len(provenance["final_file_sha256"]) == 64

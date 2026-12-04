@@ -12,13 +12,15 @@ trained through May 2022 is used throughout the interface.
 
 See the [dataset card](DATASET_CARD.md) for availability and provenance and the
 [learning guide](STUDENT_LEARNING_GUIDE.md) for derivations and checks.
-The following statuses refer to trusted-library reference experiments.
+The December project implementations are covered by the
+[verification map](ALGORITHM_VERIFICATION.md). Trusted-library comparisons
+are kept with the original and December validation runs.
 
 | Family | Project task | Status and justification |
 | --- | --- | --- |
 | Historical baselines | Signed goal difference, H/D/A | Training mean and empirical class frequencies |
-| Linear regression, ridge and gradient descent | Signed goal difference | OLS and ridge compared. Gradient descent is an applicable student implementation route |
-| Logistic regression | H/D/A probabilities | Two penalty strengths compared to the historical baseline |
+| Linear regression and ridge | Signed goal difference | Project OLS and augmented-SVD least squares with ridge penalty compared |
+| Logistic regression | H/D/A probabilities | Direct softmax and backtracking descent compared to the class prior and matched library objective |
 | Nearest neighbors | Both supervised targets | Tests whether local similarity adds value. Small neighborhoods can produce brittle zero probabilities |
 | Linear SVM and kernels | H/D/A classification | Linear margins fitted on earlier seasons, calibrated on the latest training season. Nonlinear kernels are deferred |
 | Trees | Both supervised targets | Shallower trees test cutoffs and interactions |
@@ -26,9 +28,10 @@ The following statuses refer to trusted-library reference experiments.
 | Neural networks | H/D/A classification | Single 12-unit hidden layer with regularization and a capped iteration budget |
 | K-means | Retrospective team profiles | Tests whether venue-adjusted scoring summaries form separated groups |
 | PCA | Retrospective team profiles | Tests how much scoring variation can be summarized in two dimensions |
+| DBSCAN | Retrospective team profiles | Audits connected density regions and unusually isolated clubs |
 
 Event-level expected goals and cross-league predictions are deferred on
-data coverage grounds. No course algorithm family is claimed as exempt.
+data coverage grounds. Direct SVM is optional under the December rubric.
 
 ## Evaluation
 

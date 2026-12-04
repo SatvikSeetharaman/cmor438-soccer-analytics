@@ -1,5 +1,19 @@
 # AI assistance log
 
+## December 4, 2026
+
+The repository owner reported instructor permission for AI assistance across
+the final project, including direct algorithm implementations. Codex and
+parallel implementation agents wrote and verified the NumPy models,
+comparative pipeline, teaching notebooks, guarded protocol, product
+integration, tests, figures and documentation. The earlier course templates
+remain attributed. Trust-library estimators are kept as controls.
+
+The repository owner selected the project, supplied the rubric and
+instructor feedback, and requested this sprint. No human code review,
+authorship claim, final evaluation or promotion is recorded for this work.
+The owner should record their personal review when it occurs.
+
 ## November 20, 2026
 
 Codex inspected the template and official course materials, selected and pinned
