@@ -55,14 +55,32 @@ def test_estimators_reject_use_before_fit() -> None:
 
 
 def test_student_registry_exposes_only_explicit_implementations() -> None:
-    assert registered_student_algorithms() == ("batch_linear_regression",)
-    estimator = create_student_algorithm(
-        "batch_linear_regression", learning_rate=0.05
-    )
+    names = set(registered_student_algorithms())
+    assert names == {
+        "batch_linear_regression",
+        "linear_regression",
+        "logistic_regression",
+        "neural_network",
+        "knn_classifier",
+        "knn_regressor",
+        "cart_classifier",
+        "cart_regressor",
+        "random_forest_classifier",
+        "random_forest_regressor",
+        "gradient_boosting",
+        "pca",
+        "kmeans",
+        "dbscan",
+    }
+    for name in names - {"batch_linear_regression"}:
+        assert type(create_student_algorithm(name)).__module__.startswith(
+            "dsm_project.algorithms.student."
+        )
+    estimator = create_student_algorithm("batch_linear_regression", learning_rate=0.05)
     assert isinstance(estimator, BatchLinearRegressor)
 
     with pytest.raises(ValueError, match="Unknown student algorithm"):
-        create_student_algorithm("logistic_regression")
+        create_student_algorithm("sklearn_logistic_reference")
 
 
 def test_batch_linear_regressor_composes_with_sklearn_pipeline() -> None:
