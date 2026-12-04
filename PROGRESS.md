@@ -17,6 +17,11 @@
 - Re-downloaded six development files only. The closed 2024–25 path was
   tested with a mocked download. The real dry run used 2023–24.
 - [Final handoff](FINAL_HANDOFF.md) supersedes the November checkpoint.
+- Full local verification passed 178 tests. The integration branch is
+  pushed with [stacked draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
+- The fresh clone reproduced candidate version
+  `football-project-v1-868c65d0c070`. Quality checks for pushes and the PR,
+  plus the template container health check, passed at `0ff90b9`.
 
 ## November foundation sprint
 

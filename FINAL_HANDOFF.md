@@ -31,10 +31,19 @@ defense.
 
 ## GitHub and integration
 
-The integration branch is **project/final-rubric-build**. It includes the
-foundation at 6c8e0dc and the direct algorithm implementation at 75c7fb7.
-The stacked review targets **project/football-foundation**, the head of
-foundation draft [PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
+The integration branch is **project/final-rubric-build**. Stacked
+[draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13)
+targets **project/football-foundation**, the head of foundation
+[draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
+Both PR checks and the push quality check passed on the verified
+implementation at 0ff90b9. The PR checks page tracks current CI for the
+documentation follow-up.
+
+[Estimator commit 75c7fb7](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/75c7fb7) ·
+[Experiment commit 98568ce](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/98568ce) ·
+[Product commit ccd9e78](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/ccd9e78) ·
+[Evidence commit 0ff90b9](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/0ff90b9)
+
 Review the stack, then merge the foundation and retarget the final review
 to main when you are ready. Preserve the issue and PR links in your
 personal review record. The sprint does not merge or tag the project.
@@ -84,16 +93,22 @@ The dashboard is at http://127.0.0.1:8000 with OpenAPI at /docs.
 Use **--reference** on the experiment script to reproduce the earlier
 comparison and rollback artifact. [Operations](docs/OPERATIONS.md)
 
-The foundation setup and 70-test baseline passed as found. The expanded
-sprint ran the algorithm and integration suite, project notebook structural
-checks, all nine project notebooks in clean kernels, and the real-data
-API and Chrome checks. The service rejected invalid teams and dates,
-rejected a reordered artifact, and recovered with the known-good artifact.
-The reference rollback also passed the API smoke.
-Docker was unavailable in the local shell. The template container is
-checked by GitHub Actions. The original scikit-learn reference MLP warned
-at its iteration limit, and the project network's own diagnostics record
-its step cap. These results stay in the comparisons.
+## Verification observed
+
+| Command or check | Outcome |
+| --- | --- |
+| uv sync --locked --offline, setup_project.py, dsm-project verify | Passed. The foundation baseline also passed 70 tests. |
+| ruff check src tests scripts and uv lock --check --offline | Passed. |
+| python -m pytest -q with writable local cache and temp directories | **178 passed**. Existing HTTPX deprecation and Windows ZeroMQ warnings were observed. |
+| uv build --offline | Wheel and source distribution built. uv reported a build-backend version warning. |
+| Fresh remote clone at 0ff90b9 | Passed locked installation, kernel setup, template verification, real development retrieval, model rebuild and candidate smoke. Rebuilt the same candidate version. |
+| download_football.py and run_football.py | Six development seasons downloaded, full comparison and candidate artifact written. |
+| run_football.py --reference | Passed and rebuilt the rollback artifact. The trusted MLP reached its iteration limit in one original fold. |
+| verify_football_notebooks.py --figures data/local/sprint04-figures | All nine project notebooks executed from clean kernels. |
+| smoke_football.py for candidate and reference, plus headless Chrome | Passed. Invalid teams and dates were rejected, reordered metadata blocked startup, and the valid artifact recovered. |
+| evaluate_final_football.py --dry-run | Passed. Wrote the 2023–24 development rehearsal and both figures. |
+| Actual 2024–25 evaluation | Intentionally unexecuted pending protocol approval. |
+| Local Docker | Blocked by unavailable Docker. The template container has a GitHub Actions check. |
 
 ## Approve and run the held-out test once
 
