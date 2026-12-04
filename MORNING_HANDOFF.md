@@ -1,5 +1,8 @@
 # Morning handoff
 
+Historical November checkpoint. See the [December final handoff](FINAL_HANDOFF.md)
+for the current implementation, rubric status and submission workflow.
+
 The initial Football Intelligence Engine sprint is ready for review.
 The local demo compares historical Premier League matchups and shows
 three-way outcome probabilities, predicted home-minus-away goals, and

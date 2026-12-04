@@ -10,9 +10,12 @@ PROJECT_ROOT = Path(__file__).parents[1]
 REFERENCE_NOTEBOOKS = sorted((PROJECT_ROOT / "examples").glob("**/*.ipynb"))
 GUIDED_TEMPLATE = PROJECT_ROOT / "notebooks/00-guided-case-study-template.ipynb"
 NOTEBOOKS = [*REFERENCE_NOTEBOOKS, GUIDED_TEMPLATE]
+FOOTBALL_NOTEBOOKS = sorted((PROJECT_ROOT / "notebooks").glob("0[1-9]-*.ipynb"))
 
 
-@pytest.mark.parametrize("notebook_path", NOTEBOOKS, ids=lambda path: path.name)
+@pytest.mark.parametrize(
+    "notebook_path", [*NOTEBOOKS, *FOOTBALL_NOTEBOOKS], ids=lambda path: path.name
+)
 def test_notebook_has_case_study_structure(notebook_path: Path) -> None:
     notebook = nbformat.read(notebook_path, as_version=4)
     markdown = [cell for cell in notebook.cells if cell.cell_type == "markdown"]
@@ -25,7 +28,9 @@ def test_notebook_has_case_study_structure(notebook_path: Path) -> None:
     assert "dsm_project" in source
 
 
-@pytest.mark.parametrize("notebook_path", NOTEBOOKS, ids=lambda path: path.name)
+@pytest.mark.parametrize(
+    "notebook_path", [*NOTEBOOKS, *FOOTBALL_NOTEBOOKS], ids=lambda path: path.name
+)
 def test_notebook_math_delimiters_are_balanced(notebook_path: Path) -> None:
     notebook = nbformat.read(notebook_path, as_version=4)
     for cell in notebook.cells:

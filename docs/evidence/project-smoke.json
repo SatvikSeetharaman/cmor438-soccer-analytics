@@ -1,0 +1,79 @@
+{
+  "prediction": {
+    "request_id": "e67c2e9a-111a-43cf-bb1b-6dd80b6275a4",
+    "artifact_version": "football-project-v1-868c65d0c070",
+    "probabilities": {
+      "away": 0.5706595061654264,
+      "draw": 0.18862218121268795,
+      "home": 0.24071831262188564
+    },
+    "goal_difference": -0.4275328429285582,
+    "home_profile": {
+      "elo": 1607.3598211610874,
+      "recent_games": 5.0,
+      "goals_for": 1.8,
+      "goals_against": 1.6,
+      "points": 1.8
+    },
+    "away_profile": {
+      "elo": 1768.6202843118228,
+      "recent_games": 5.0,
+      "goals_for": 1.8,
+      "goals_against": 0.8,
+      "points": 2.6
+    }
+  },
+  "invalid_team_status": 422,
+  "reversed_feature_order": "startup rejected",
+  "original_artifact": "healthy",
+  "structured_prediction_logs": [
+    {
+      "artifact_version": "football-project-v1-868c65d0c070",
+      "latency_ms": 647.56,
+      "level": "INFO",
+      "logger": "dsm_project.service.football",
+      "message": "matchup prediction request",
+      "model_name": "project_softmax+project_ridge",
+      "request_id": "e67c2e9a-111a-43cf-bb1b-6dd80b6275a4",
+      "status_code": 200,
+      "timestamp": "2026-12-04T08:44:52.877234+00:00",
+      "validation_failure": false
+    },
+    {
+      "artifact_version": "football-project-v1-868c65d0c070",
+      "latency_ms": 4.9,
+      "level": "WARNING",
+      "logger": "dsm_project.service.football",
+      "message": "matchup prediction request",
+      "model_name": "project_softmax+project_ridge",
+      "request_id": "f9fee073-ddf8-4d10-b90d-ebf50ee7104d",
+      "status_code": 422,
+      "timestamp": "2026-12-04T08:44:52.919161+00:00",
+      "validation_failure": true
+    },
+    {
+      "artifact_version": "football-project-v1-868c65d0c070",
+      "latency_ms": 3.18,
+      "level": "WARNING",
+      "logger": "dsm_project.service.football",
+      "message": "matchup prediction request",
+      "model_name": "project_softmax+project_ridge",
+      "request_id": "a2ac3460-35db-48b2-a059-9c87dd23998c",
+      "status_code": 422,
+      "timestamp": "2026-12-04T08:44:52.932517+00:00",
+      "validation_failure": true
+    },
+    {
+      "artifact_version": "football-project-v1-868c65d0c070",
+      "latency_ms": 2.95,
+      "level": "WARNING",
+      "logger": "dsm_project.service.football",
+      "message": "matchup prediction request",
+      "model_name": "project_softmax+project_ridge",
+      "request_id": "94a82d3d-8764-419b-995b-4c6be5938c9b",
+      "status_code": 422,
+      "timestamp": "2026-12-04T08:44:52.949189+00:00",
+      "validation_failure": true
+    }
+  ]
+}
