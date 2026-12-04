@@ -5,7 +5,7 @@ build-backend = "uv_build"
 [project]
 name = "dsm-final-project"
 version = "0.1.0"
-description = "Professional final-project template for data science and machine learning"
+description = "Historical Premier League prediction and club-profile analysis"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
