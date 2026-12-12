@@ -45,6 +45,17 @@ def test_linear_matches_library_with_rank_deficiency(alpha: float) -> None:
     assert model.rank_ == (3 if alpha else 1)
 
 
+def test_affine_model_rejects_out_of_range_centering_and_predictions() -> None:
+    model = LinearRegressor()
+    with pytest.raises(ValueError, match="Centering is out of range"):
+        model.fit([[1e308], [1e308]], [0, 1])
+    with pytest.raises(RuntimeError, match="fit must"):
+        model.predict([[1]])
+    model.fit([[0], [1], [2]], [0, 4, 8])
+    with pytest.raises(ValueError, match="predictions are out of range"):
+        model.predict([[1e308]])
+
+
 def test_equal_and_extreme_softmax_scores_are_well_defined() -> None:
     scores = np.array([[0.0, 0.0, 0.0], [-1_000.0, 0.0, 1_000.0]])
     probabilities = np.exp(_log_probabilities(scores))

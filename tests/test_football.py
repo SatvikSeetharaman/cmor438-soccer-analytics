@@ -1,6 +1,8 @@
 """Offline checks for the historical information and ingestion boundaries."""
 
 import json
+import sys
+from dataclasses import replace
 from datetime import date, timedelta
 from hashlib import sha256
 from itertools import permutations
@@ -27,6 +29,10 @@ from dsm_project.experiments.football import validation_folds
 from dsm_project.experiments.project_models import candidate_catalog, fit_and_score
 from dsm_project.experiments.team_profiles import team_season_profiles
 from dsm_project.service import create_app
+
+FINAL_RUNNER = (
+    Path(__file__).resolve().parents[1] / "scripts/evaluate_final_football.py"
+)
 
 
 @pytest.fixture
@@ -136,6 +142,13 @@ def test_final_season_is_excluded_and_folds_are_strictly_ordered() -> None:
     config = load_config("configs/football.toml")
     with pytest.raises(ValueError, match="development archive"):
         source_url(config, "2024-25")
+    altered = replace(
+        config,
+        split={**config.split, "final_test_season": "2025-26"},
+        dataset={**config.dataset, "seasons": [*config.dataset["seasons"], "2024-25"]},
+    )
+    with pytest.raises(ValueError, match="pre-holdout"):
+        source_url(altered, "2024-25")
     observations = pd.DataFrame(
         [(season, date(int(season[:4]), 8, 1)) for season in config.dataset["seasons"]],
         columns=["season", "date"],
@@ -251,8 +264,7 @@ def synthetic_development(config) -> pd.DataFrame:
 
 
 def test_sealed_protocol_rehearsal_never_fetches(monkeypatch) -> None:
-    script = Path(__file__).resolve().parents[1] / "scripts/evaluate_final_football.py"
-    partition = run_path(str(script))["evaluation_partition"]
+    partition = run_path(str(FINAL_RUNNER))["evaluation_partition"]
     config = load_config("configs/football.toml")
     development = synthetic_development(config)
     calls = []
@@ -275,3 +287,79 @@ def test_sealed_protocol_rehearsal_never_fetches(monkeypatch) -> None:
     assert len(mock_final) == 380 and len(train) == 1900
     assert train.date.max() < mock_final.date.min()
     assert len(provenance["final_file_sha256"]) == 64
+
+
+def test_frozen_settings_verify_pins_before_fetch(monkeypatch) -> None:
+    check = run_path(str(FINAL_RUNNER))["check_frozen_settings"]
+    config = load_config("configs/football.toml")
+    archived = config.root / "docs/evidence/football-source-manifest.json"
+    files = json.loads(archived.read_text(encoding="utf-8"))["files"]
+    current = {season: item["sha256"] for season, item in files.items()}
+    monkeypatch.setitem(check.__globals__, "archive_hashes", lambda _: current)
+    check(config)
+    altered = replace(config, split={**config.split, "random_state": 439})
+    with pytest.raises(ValueError, match="frozen data and split"):
+        check(altered)
+    altered = replace(config, dataset={**config.dataset, "revision": "0" * 40})
+    with pytest.raises(ValueError, match="frozen source revision"):
+        check(altered)
+    catalog = candidate_catalog(438, 1900)
+    ridge = catalog["project_ridge"]
+    catalog["project_ridge"] = replace(ridge, parameters={"alpha": 1.0})
+    with monkeypatch.context() as changed:
+        changed.setitem(check.__globals__, "candidate_catalog", lambda *_: catalog)
+        with pytest.raises(ValueError, match="Model parameters"):
+            check(config)
+    current["2018-19"] = "0" * 64
+    with pytest.raises(ValueError, match="frozen checksums"):
+        check(config)
+
+
+def test_final_execution_uses_one_location_and_writes_readable_evidence(
+    tmp_path,
+    monkeypatch,
+) -> None:
+    main = run_path(str(FINAL_RUNNER))["main"]
+    config = load_config("configs/football.toml")
+    sandbox_config = replace(config, path=tmp_path / "configs" / "football.toml")
+    copied = ("configs/football.toml", "uv.lock", "docs/FINAL_TEST_PROTOCOL.md")
+    for name in copied:
+        destination = tmp_path / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes((config.root / name).read_bytes())
+    development = synthetic_development(config)
+    sandbox = main.__globals__
+    monkeypatch.setitem(sandbox, "check_frozen_settings", lambda _: None)
+    monkeypatch.setitem(sandbox, "load_config", lambda _: sandbox_config)
+    monkeypatch.setitem(sandbox, "load_matches", lambda _: development)
+    monkeypatch.setitem(sandbox, "archive_hashes", lambda _: {})
+    reads = []
+
+    def read_once(url):
+        reads.append(url)
+        return json.dumps({"matches": synthetic_season(2024)}).encode()
+
+    monkeypatch.setitem(sandbox, "fetch_fixture_file", read_once)
+    argv = ["evaluate_final_football.py", "--confirm-final-test", "2024-25"]
+    monkeypatch.setattr(sys, "argv", [*argv, "--output", str(tmp_path / "another")])
+    with pytest.raises(SystemExit):
+        main()
+    assert reads == []
+    monkeypatch.setattr(sys, "argv", argv)
+    main()
+    output = tmp_path / "data/local/football-final-evidence"
+    report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+    assert report["stage"] == "final held-out evaluation"
+    assert report["train_rows"] == 1900 and report["evaluated_rows"] == 380
+    assert report["models"]["project_softmax"]["slices"]["no_history"] == {
+        "rows": 0,
+        "log_loss": None,
+    }
+    assert report["candidate_parameters"]["project_ridge"] == {"alpha": 10.0}
+    assert "reliability.png" in (output / "SUMMARY.md").read_text(encoding="utf-8")
+    assert all(
+        (output / name).stat().st_size for name in ["reliability.png", "residuals.png"]
+    )
+    with pytest.raises(FileExistsError):
+        main()
+    assert len(reads) == 1

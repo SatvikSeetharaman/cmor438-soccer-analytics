@@ -65,16 +65,24 @@ class PCA(TransformerMixin, BaseEstimator):
         if not isinstance(self.scale, bool):
             raise ValueError("scale must be a Boolean")
 
-        mean = data.mean(axis=0)
-        centered = data - mean
-        scale = centered.std(axis=0, ddof=1) if self.scale else np.ones(n_features)
+        with np.errstate(over="ignore", invalid="ignore"):
+            mean = data.mean(axis=0)
+            centered = data - mean
+            scale = centered.std(axis=0, ddof=1) if self.scale else np.ones(n_features)
+        if not np.isfinite(centered).all() or not np.isfinite(scale).all():
+            raise ValueError(
+                "PCA centering or scaling is out of range; rescale features"
+            )
         scale[scale == 0] = 1
         _, singular, right = np.linalg.svd(centered / scale, full_matrices=False)
         axes = right[:count].copy()
         anchors = axes[np.arange(count), np.abs(axes).argmax(axis=1)]
         axes *= np.where(anchors >= 0, 1, -1)[:, None]
-        variance = singular**2 / (n_samples - 1)
-        total = variance.sum()
+        with np.errstate(over="ignore"):
+            variance = singular**2 / (n_samples - 1)
+            total = variance.sum()
+        if not np.isfinite(total):
+            raise ValueError("PCA variance is out of range; rescale features")
         self.n_features_in_ = n_features
         self.n_components_ = count
         self.mean_ = mean

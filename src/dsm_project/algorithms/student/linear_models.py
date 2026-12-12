@@ -187,17 +187,24 @@ class LinearRegressor(RegressorMixin, BaseEstimator):
         response = np.asarray(targets, dtype=float)
         if response.shape != (len(matrix),) or not np.isfinite(response).all():
             raise ValueError("targets must contain one finite value per sample")
-        feature_mean = matrix.mean(axis=0)
-        target_mean = response.mean()
-        system = matrix - feature_mean
-        right_hand_side = response - target_mean
+        with np.errstate(over="ignore", invalid="ignore"):
+            feature_mean = matrix.mean(axis=0)
+            target_mean = response.mean()
+            system = matrix - feature_mean
+            right_hand_side = response - target_mean
+        if not np.isfinite(system).all() or not np.isfinite(right_hand_side).all():
+            raise ValueError("Centering is out of range; rescale features or targets")
         feature_count = matrix.shape[1]
         if self.alpha > 0:
             system = np.vstack((system, np.sqrt(self.alpha) * np.eye(feature_count)))
             right_hand_side = np.concatenate((right_hand_side, np.zeros(feature_count)))
         weights, _, rank, _ = np.linalg.lstsq(system, right_hand_side, rcond=None)
+        with np.errstate(over="ignore", invalid="ignore"):
+            intercept = float(target_mean - feature_mean @ weights)
+        if not np.isfinite(weights).all() or not np.isfinite(intercept):
+            raise ValueError("Fitted coefficients are out of range; rescale the data")
         self.coef_ = weights
-        self.intercept_ = float(target_mean - feature_mean @ weights)
+        self.intercept_ = intercept
         self.rank_ = int(rank)
         self.n_features_in_ = feature_count
         return self
@@ -217,7 +224,12 @@ class LinearRegressor(RegressorMixin, BaseEstimator):
         """
         if not hasattr(self, "coef_"):
             raise RuntimeError("fit must be called before predict")
-        return _matrix(features, self.n_features_in_) @ self.coef_ + self.intercept_
+        with np.errstate(over="ignore", invalid="ignore"):
+            predictions = _matrix(features, self.n_features_in_) @ self.coef_
+            predictions += self.intercept_
+        if not np.isfinite(predictions).all():
+            raise ValueError("Linear predictions are out of range; rescale features")
+        return predictions
 
 
 def _softmax_objective(

@@ -50,7 +50,7 @@ class _KNN(BaseEstimator):
         Returns
         -------
         ndarray
-            Indices sorted by squared Euclidean distance, breaking ties by
+            Indices ranked by Euclidean distance, breaking ties by
             the original training-row order.
         """
         if not hasattr(self, "features_"):
@@ -60,11 +60,21 @@ class _KNN(BaseEstimator):
             raise ValueError("features have the wrong number of columns")
         neighbors = np.empty((len(data), self.n_neighbors_), dtype=np.intp)
         for index, row in enumerate(data):
-            difference = self.features_ - row
-            squared_distance = np.einsum("ij,ij->i", difference, difference)
-            neighbors[index] = np.argsort(squared_distance, kind="stable")[
-                : self.n_neighbors_
-            ]
+            with np.errstate(over="ignore"):
+                difference = self.features_ - row
+                distance = np.einsum("ij,ij->i", difference, difference)
+                # In these ranges squaring can erase ordering or create infinities.
+                if (
+                    not np.isfinite(distance).all()
+                    or (
+                        (distance < np.finfo(float).tiny)
+                        & (difference != 0).any(axis=1)
+                    ).any()
+                ):
+                    distance = np.hypot.reduce(difference, axis=1)
+            if not np.isfinite(distance).all():
+                raise ValueError("Euclidean distance is out of range; rescale features")
+            neighbors[index] = np.argsort(distance, kind="stable")[: self.n_neighbors_]
         return neighbors
 
 

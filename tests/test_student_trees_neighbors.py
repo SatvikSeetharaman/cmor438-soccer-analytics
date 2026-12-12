@@ -28,6 +28,13 @@ TREE_MODELS = [
 ]
 
 
+@pytest.mark.parametrize("scale", [1e-200, 1e200])
+def test_knn_ranks_real_distances_when_squaring_loses_order(scale):
+    model = KNNRegressor(1).fit([[2 * scale], [scale]], [10, 20])
+    np.testing.assert_array_equal(model.kneighbors([[0]]), [[1]])
+    np.testing.assert_array_equal(model.predict([[0]]), [20])
+
+
 @pytest.mark.parametrize("model", TREE_MODELS, ids=lambda model: type(model).__name__)
 def test_fitted_contract_and_finite_feature_checks(model):
     model = clone(model)

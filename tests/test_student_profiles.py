@@ -48,6 +48,15 @@ def test_pca_agrees_with_reference_subspace_and_eigenvalues():
     )
 
 
+@pytest.mark.parametrize("scale", [False, True])
+def test_pca_rejects_unrepresentable_variance_without_fitting(scale):
+    model = PCA(scale=scale)
+    with pytest.raises(ValueError, match="out of range"):
+        model.fit([[-1e200], [1e200]])
+    with pytest.raises(RuntimeError, match="fit must"):
+        model.transform([[0]])
+
+
 def test_kmeans_known_centroids_objective_and_consistent_prediction():
     rows = np.array([[0, 0], [0, 2], [10, 0], [10, 2]])
     model = KMeans(2, random_state=7).fit(rows)

@@ -1,4 +1,4 @@
-# Frozen final-test protocol for owner approval
+# Frozen final-test protocol for owner approval · December 12, 2026
 
 The final partition is **2024–25 English Premier League**. During the
 December sprint it stayed sealed. The development runner and downloader
@@ -18,12 +18,16 @@ and record any revision amendment before examining outcomes.
 3. Use the declared feature order with fixed prior-date Elo and five-result
    form. On each final date, predict all fixtures before updating histories.
    Earlier dates in the final season are available in the sequential
-   historical replay. Training weights stay fixed.
+   historical replay. Training weights stay fixed. Elo starts at 1500,
+   uses a home adjustment of 60 and a step factor of 20. A club with no
+   prior matches has a zero count and neutral rate inputs of 1.35.
 4. Fit multinomial softmax with mean cross-entropy plus 0.01 L2 weight
    regularization in the half-squared-norm convention, and ridge with
    sum of squared errors plus 10 times squared weight norm. Both
-   intercepts are unpenalized. Use the catalog's fixed solver
-   defaults, seed 438, and class order away/draw/home.
+   intercepts are unpenalized. Softmax uses full-batch backtracking with
+   initial step 1.0, at most 500 accepted updates, and gradient-norm
+   tolerance 1e-7. Ridge uses centered augmented least squares. Use seed
+   438 for resampling and class order away/draw/home.
 5. Evaluate against training class frequencies and the training mean goal
    difference. Primary metrics are log loss and MAE. Secondary metrics
    include Brier score, classification and balanced accuracy, classwise
@@ -43,15 +47,32 @@ and record any revision amendment before examining outcomes.
 
 ## Rehearsal and approved execution
 
+To authorize the held-out run, send this instruction:
+
+> I approve the frozen 2024–25 final-test protocol. Run the final evaluation
+> once on project/final-rubric-build.
+
 ```sh
 uv run python scripts/evaluate_final_football.py --dry-run
 # After approving this protocol and reviewing the code
 uv run python scripts/evaluate_final_football.py --confirm-final-test 2024-25
 ```
 
-The rehearsal replays the 2023–24 validation fold only. The final command
-requires the exact confirmation and a fresh output directory. Results,
-calibration and residual figures default to ignored local directories.
-The config, archive hashes and protocol hash are embedded in the report.
+The rehearsal replays the 2023–24 validation fold only. For the final
+command, the exact confirmation, source revision, six development
+checksums, split and solver parameters are checked before retrieval.
+The runner reserves `data/local/football-final-evidence` and stops if
+that directory already exists. The output override applies only to
+rehearsals. Preserve the directory and inspect any error before approving
+a further attempt.
+
+On success, preserve `SUMMARY.md`, `report.json`, `reliability.png`,
+and `residuals.png` together. The Markdown summarizes the primary gains
+and links the machine-readable classwise and subgroup evidence. The JSON
+records the config, lockfile, protocol, input and implementation hashes.
+Publish the checked outputs under `docs/evidence/final-2024-25/` and link
+them from the README, model card and scientific conclusions. The usual
+raw data and local artifacts stay ignored.
+
 The historical dashboard uses a different fit ending in May 2022 to keep
 both supported validation seasons out of its training window.

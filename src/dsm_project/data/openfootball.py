@@ -20,6 +20,8 @@ from dsm_project.contracts import (
 )
 from dsm_project.data.football_features import FEATURES, build_features
 
+SEALED_SEASON = "2024-25"
+
 ALIASES = {
     "Brighton & Hove Albion FC": "Brighton & Hove Albion",
     "Wolverhampton Wanderers FC": "Wolverhampton Wanderers",
@@ -36,6 +38,7 @@ def development_seasons(config: ProjectConfig) -> tuple[str, ...]:
     final = config.split["final_test_season"]
     if (
         not seasons
+        or SEALED_SEASON in seasons
         or seasons != tuple(sorted(set(seasons)))
         or any(not re.fullmatch(r"\d{4}-\d{2}", season) for season in (*seasons, final))
         or seasons[-1] >= final
