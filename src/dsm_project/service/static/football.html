@@ -15,7 +15,7 @@
   #identity, #limitation, .muted { color: #415b52; }
   section, form { background: #fff; border: 1px solid #cadbd0; border-radius: 12px;
     padding: 1.25rem; margin: 1.25rem 0; }
-  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(190px,100%),1fr)); }
   label { display: grid; gap: .3rem; font-weight: 600; }
   select, input, button { font: inherit; padding: .55rem .65rem; border-radius: 6px; }
   select, input { border: 1px solid #829c8c; min-width: 0; background: white; }
@@ -26,7 +26,7 @@
   .probabilities > div { background: #eff6f1; border-radius: 8px; padding: .75rem; }
   meter { width: 100%; height: 1rem; accent-color: #16553e; }
   table { width: 100%; border-collapse: collapse; text-align: right; }
-  th, td { padding: .45rem .2rem; border-bottom: 1px solid #cadbd0; }
+  th, td { padding: .45rem .2rem; border-bottom: 1px solid #cadbd0; overflow-wrap: anywhere; }
   tr > :first-child { text-align: left; }
   a { color: #16553e; }
   #message { min-height: 1.5rem; }
@@ -69,6 +69,7 @@
     <h2>Prior team form</h2>
     <p class="muted">Scoring, conceding and points use up to five earlier league matches.
       Elo summarizes strength from earlier results.</p>
+    <p id="history-note" class="muted" hidden></p>
     <table>
       <thead><tr><th scope="col">Measure</th><th scope="col" id="home-name"></th><th scope="col" id="away-name"></th></tr></thead>
       <tbody id="profiles"></tbody>
@@ -123,7 +124,10 @@
   }
 
   el("season").addEventListener("change", setSeason);
-  el("match").addEventListener("input", () => { el("result").hidden = true; });
+  el("match").addEventListener("input", () => {
+    el("result").hidden = true;
+    el("message").textContent = "";
+  });
   el("match").addEventListener("submit", async event => {
     event.preventDefault();
     const match = Object.fromEntries(["date", "home", "away"].map(key => [key, el(key).value]));
@@ -141,6 +145,15 @@
       el("difference").textContent = prediction.goal_difference.toFixed(2) + " goals";
       el("home-name").textContent = match.home;
       el("away-name").textContent = match.away;
+      const withoutHistory = ["home", "away"].filter(
+        side => prediction[side + "_profile"].recent_games === 0
+      );
+      el("history-note").hidden = withoutHistory.length === 0;
+      el("history-note").textContent = withoutHistory.length
+        ? "No earlier Premier League matches in this archive for " +
+          withoutHistory.map(side => match[side]).join(" or ") +
+          ". The model uses neutral starting values."
+        : "";
       el("profiles").replaceChildren(...Object.entries(labels).map(([key, label]) => {
         const row = document.createElement("tr");
         const heading = document.createElement("th");
@@ -149,7 +162,10 @@
         row.append(heading);
         for (const side of ["home", "away"]) {
           const value = prediction[side + "_profile"][key];
-          row.insertCell().textContent = value.toFixed(["elo", "recent_games"].includes(key) ? 0 : 2);
+          const cell = row.insertCell();
+          cell.textContent = key !== "recent_games" && withoutHistory.includes(side)
+            ? "—"
+            : value.toFixed(["elo", "recent_games"].includes(key) ? 0 : 2);
         }
         return row;
       }));

@@ -1,7 +1,7 @@
 {
   "prediction": {
-    "request_id": "e67c2e9a-111a-43cf-bb1b-6dd80b6275a4",
-    "artifact_version": "football-project-v1-868c65d0c070",
+    "request_id": "b5e71dd3-4a62-4db8-b6b8-fea58424dd3d",
+    "artifact_version": "football-project-v1-9d83c9774330",
     "probabilities": {
       "away": 0.5706595061654264,
       "draw": 0.18862218121268795,
@@ -28,51 +28,51 @@
   "original_artifact": "healthy",
   "structured_prediction_logs": [
     {
-      "artifact_version": "football-project-v1-868c65d0c070",
-      "latency_ms": 647.56,
+      "artifact_version": "football-project-v1-9d83c9774330",
+      "latency_ms": 336.09,
       "level": "INFO",
       "logger": "dsm_project.service.football",
       "message": "matchup prediction request",
       "model_name": "project_softmax+project_ridge",
-      "request_id": "e67c2e9a-111a-43cf-bb1b-6dd80b6275a4",
+      "request_id": "b5e71dd3-4a62-4db8-b6b8-fea58424dd3d",
       "status_code": 200,
-      "timestamp": "2026-12-04T08:44:52.877234+00:00",
+      "timestamp": "2026-12-12T21:47:27.930023+00:00",
       "validation_failure": false
     },
     {
-      "artifact_version": "football-project-v1-868c65d0c070",
-      "latency_ms": 4.9,
+      "artifact_version": "football-project-v1-9d83c9774330",
+      "latency_ms": 1.68,
       "level": "WARNING",
       "logger": "dsm_project.service.football",
       "message": "matchup prediction request",
       "model_name": "project_softmax+project_ridge",
-      "request_id": "f9fee073-ddf8-4d10-b90d-ebf50ee7104d",
+      "request_id": "8d99b2be-0ee8-4625-9424-8d1836d56622",
       "status_code": 422,
-      "timestamp": "2026-12-04T08:44:52.919161+00:00",
+      "timestamp": "2026-12-12T21:47:27.941123+00:00",
       "validation_failure": true
     },
     {
-      "artifact_version": "football-project-v1-868c65d0c070",
-      "latency_ms": 3.18,
+      "artifact_version": "football-project-v1-9d83c9774330",
+      "latency_ms": 0.91,
       "level": "WARNING",
       "logger": "dsm_project.service.football",
       "message": "matchup prediction request",
       "model_name": "project_softmax+project_ridge",
-      "request_id": "a2ac3460-35db-48b2-a059-9c87dd23998c",
+      "request_id": "42408db5-3375-4269-82cc-6b294ed5f209",
       "status_code": 422,
-      "timestamp": "2026-12-04T08:44:52.932517+00:00",
+      "timestamp": "2026-12-12T21:47:27.945220+00:00",
       "validation_failure": true
     },
     {
-      "artifact_version": "football-project-v1-868c65d0c070",
-      "latency_ms": 2.95,
+      "artifact_version": "football-project-v1-9d83c9774330",
+      "latency_ms": 1.2,
       "level": "WARNING",
       "logger": "dsm_project.service.football",
       "message": "matchup prediction request",
       "model_name": "project_softmax+project_ridge",
-      "request_id": "94a82d3d-8764-419b-995b-4c6be5938c9b",
+      "request_id": "f74daf57-2d4e-48ca-8140-551fd4f1efa5",
       "status_code": 422,
-      "timestamp": "2026-12-04T08:44:52.949189+00:00",
+      "timestamp": "2026-12-12T21:47:27.950092+00:00",
       "validation_failure": true
     }
   ]

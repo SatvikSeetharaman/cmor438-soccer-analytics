@@ -42,8 +42,9 @@ continuous drift escalation remain outside this local scope.
 The [candidate smoke evidence](evidence/project-smoke.json) includes valid
 prediction, invalid teams, invalid date and incomplete request. A disposable
 artifact copy with reversed feature order was rejected at startup. The
-original artifact then returned healthy, and headless Chrome rendered its
-model evidence and matchup. The [dashboard capture](evidence/project-dashboard.png)
+original artifact then returned healthy. Headless Chrome checked the
+matchup, duplicate-club rejection and a 320-pixel cold-start view. The
+[dashboard capture](evidence/project-dashboard.png)
 shows the actual local candidate.
 
 If a candidate fails, stop the process and serve the known-good reference

@@ -1,5 +1,16 @@
 # Development progress
 
+## December 12 submission review
+
+- Audited the December 2 rubric against code, tests and all nine case studies.
+- Fixed extreme-scale distance errors and added numerical guards for OLS
+  and PCA. Updated the project notebooks and replay dashboard.
+- Enforced the published frozen settings, archived checksums and final
+  evidence destination. Rehearsed only on 2023–24 and synthetic data.
+- Added the student review guide and clarified stacked integration order.
+- Passed 185 tests and nine clean football notebook kernels. The clean clone
+  reproduced the development results, final-protocol rehearsal and API smoke.
+
 ## December 4 final rubric sprint
 
 - Verified the public origin, existing issues #7–10, and open draft PR #11.

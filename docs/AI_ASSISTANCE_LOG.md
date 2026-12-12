@@ -1,5 +1,13 @@
 # AI assistance log
 
+## December 12, 2026
+
+Codex audited the implementations and nine notebooks against the supplied
+rubric, strengthened numerical checks and the sealed runner, wrote the review
+guide, revised the dashboard, and ran the local and reproducibility checks.
+The rubric audit links the implementation and evidence. Personal owner review
+and approval of the sealed evaluation remain pending.
+
 ## December 4, 2026
 
 The repository owner reported instructor permission for AI assistance across
@@ -7,7 +15,7 @@ the final project, including direct algorithm implementations. Codex and
 parallel implementation agents wrote and verified the NumPy models,
 comparative pipeline, teaching notebooks, guarded protocol, product
 integration, tests, figures and documentation. The earlier course templates
-remain attributed. Trust-library estimators are kept as controls.
+remain attributed. Trusted-library estimators are kept as controls.
 
 The repository owner selected the project, supplied the rubric and
 instructor feedback, and requested this sprint. No human code review,

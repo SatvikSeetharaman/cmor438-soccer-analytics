@@ -44,6 +44,11 @@ A few alternative forest seeds improved individual folds.
 ## Calibration, rare cases and drift
 
 Softmax never ranked draw first, despite 87 and 82 observed draws.
+The stronger of the home and away probabilities led draw by at least
+2.24 and 2.05 percentage points in the two folds. On fixtures that drew,
+the model's mean draw probabilities were 22.8% and 23.5%. This separates
+the probabilities assigned to real draws from the argmax rule. The fitted
+class rankings follow the affine scores. [Affine study](../notebooks/03-affine-match-predictions.ipynb)
 The first season's 15–25% draw bin predicted 20.7% on average and
 observed 24.8% in 214 fixtures. The second season had 21.3% predicted
 and 21.2% observed in 208 fixtures. KNN with 15 neighbors recovered
@@ -78,5 +83,5 @@ in the four chosen rates, with outcomes sensitive to distance scale
 and density settings. [Profile evidence](evidence/project-profiles.json)
 
 The [frozen protocol](FINAL_TEST_PROTOCOL.md) was run only as a 2023–24
-rehearsal. The [rehearsal JSON](evidence/final-protocol-rehearsal.json)
-contains no held-out data or metrics.
+rehearsal. The [December 12 rehearsal](evidence/protocol-rehearsal/SUMMARY.md)
+shows the exact report format and development-only evidence.

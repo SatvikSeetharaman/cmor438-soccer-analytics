@@ -1,140 +1,109 @@
-# Final handoff · December 4, 2026
+# Final handoff · December 12, 2026
 
-The Football Intelligence Engine is operational locally. The project now
-includes all ten rubric-required algorithm families, nine teaching studies,
-comparative validation, a versioned project-model API and dashboard, and a
-rehearsed final-evaluation procedure. The 2024–25 holdout remains sealed.
-The final review, held-out evaluation, integration and any release are
-for you to approve. You supplied a December 15 submission date and no oral
-defense.
+The Football Intelligence Engine is ready for your personal review and
+approval of the sealed evaluation. The ten required algorithm families,
+nine teaching notebooks, project API and historical dashboard are in the
+integration branch. The December 12 audit covered the rubric, numerical
+contracts, scientific isolation, teaching clarity and submission workflow.
+The supplied deadline is December 15, 2026. [Rubric audit](docs/RUBRIC_AUDIT.md) ·
+[Student review guide](STUDENT_REVIEW_GUIDE.md)
 
-## Review the results first
+## What changed in the submission review
 
-- Softmax log loss improved on class-frequency baselines in both seasons,
-  **1.0575 → 0.9960** and **1.0544 → 0.9284**. It never ranked draw first.
-- Ridge reduced signed goal-difference MAE from **1.4635 and 1.6029** to
-  **1.3670 and 1.3671** goals. Its baseline gains were positive in both
-  paired block intervals.
-- The neural network's small advantage reversed across folds. Elo-only
-  features beat the full set in 2022–23, then lost in 2023–24. The
-  validation candidate uses the original ten-feature softmax and ridge
-  pipelines, fitted before the replay dates.
-- Two principal components explained **82.4%** of standardized profile
-  variance. K-means showed moderate separation (silhouette 0.354).
-  At the illustrative DBSCAN setting, one connected component and 25
-  noise profiles emerged from 120 club-seasons.
+- KNN now preserves distance order when squaring would overflow or round
+  distances to zero. OLS and PCA report actionable errors when a computation
+  cannot be represented at the input scale.
+- The final runner checks the documented source revision, development
+  checksums, split, scaler, and estimator parameters before retrieval.
+  It writes a review summary, JSON with provenance, reliability figure,
+  and residual figure under one guarded destination.
+- Notebook 01 derives the Elo update. Notebook 03 explains the observed
+  draw ranking with a fitted probability-gap calculation. The dashboard
+  labels missing historical form and works at 320 pixels.
 
-[Project validation and negative findings](docs/PROJECT_VALIDATION.md) ·
-[Machine-readable comparisons](docs/evidence/project-validation.json) ·
-[Profile evidence](docs/evidence/project-profiles.json) ·
-[Dashboard screenshot](docs/evidence/project-dashboard.png)
+[Algorithm and test map](docs/ALGORITHM_VERIFICATION.md) ·
+[Development-only rehearsal](docs/evidence/protocol-rehearsal/SUMMARY.md) ·
+[Dashboard preview](docs/evidence/project-dashboard.png)
 
-## GitHub and integration
+## What the development data showed
 
-The integration branch is **project/final-rubric-build**. Stacked
-[draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13)
-targets **project/football-foundation**, the head of foundation
-[draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
-Both PR checks and the push quality check passed on the verified
-implementation at 0ff90b9. The PR checks page tracks current CI for the
-documentation follow-up.
+| Metric | 2022–23 | 2023–24 |
+| --- | ---: | ---: |
+| Class-frequency log loss → softmax | 1.0575 → 0.9960 | 1.0544 → 0.9284 |
+| Training-mean MAE → ridge | 1.4635 → 1.3670 | 1.6029 → 1.3671 |
+| Closest draw came to outranking both win classes | 2.24 pp behind | 2.05 pp behind |
 
-[Estimator commit 75c7fb7](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/75c7fb7) ·
-[Experiment commit 98568ce](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/98568ce) ·
-[Product commit ccd9e78](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/ccd9e78) ·
-[Evidence commit 0ff90b9](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/commit/0ff90b9)
+The neural model's small advantage reversed between seasons. Softmax and
+ridge are the reproducible candidates. The short cold-start slices and
+approximate paired-block intervals limit the conclusions. The first two
+principal components kept 82.4% of standardized profile variance, and the
+chosen two-group K-means fit had silhouette 0.354. [Full validation](docs/PROJECT_VALIDATION.md)
 
-Review the stack, then merge the foundation and retarget the final review
-to main when you are ready. Preserve the issue and PR links in your
-personal review record. The sprint does not merge or tag the project.
-
-[Integration branch](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/tree/project/final-rubric-build) ·
-[Foundation issue #7](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/7) ·
-[Algorithms #8](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/8) ·
-[Evaluation #9](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/9) ·
-[Operations #10](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/10)
-
-## Rubric and review map
-
-| Category | Points | Current evidence | Remaining owner action |
-| --- | ---: | --- | --- |
-| Machine-learning package | 30 | Direct implementations and explicit registry | Review numerical conventions and edge behavior |
-| Teaching notebooks | 25 | Nine executed football studies, all required families mapped | Review interpretation and narrative |
-| Testing and correctness | 15 | Analytic and differential tests, temporal/API integration and offline final fixture | Review failure and tolerance choices |
-| Engineering and CI | 10 | Locked environment, offline verification, package and local browser tests | Check final GitHub Actions and release |
-| Documentation | 10 | README, data/model cards, protocol, verification and audit | Confirm course submission instructions |
-| Data and professional judgment | 5 | Scientific boundaries, complete comparisons and uncertainty | Approve and run sealed final protocol |
-| Git and collaboration | 5 | Focused commits, stacked review and contribution disclosure | Record genuine personal review and approve merges |
-
-The [rubric audit](docs/RUBRIC_AUDIT.md), [algorithm verification map](docs/ALGORITHM_VERIFICATION.md)
-and [notebook map](README.md#notebook-to-algorithm-map) link each family to
-its module, registry name, notebook and test evidence. The optional direct
-SVM extension was deferred. The trusted calibrated SVM remains in the
-earlier evidence. Deployment and automated fixture-outcome matching are
-outside the historical-only local product.
-
-## Reproduce the sprint
-
-```sh
-uv sync --locked
-uv run python scripts/setup_project.py
-uv run dsm-project verify
-uv run ruff check src tests scripts
-uv run pytest -q
-uv build
-uv run python scripts/download_football.py
-uv run python scripts/run_football.py
-uv run python scripts/verify_football_notebooks.py
-uv run python scripts/smoke_football.py
-uv run dsm-project serve --artifact artifacts/football-project
-```
-
-The dashboard is at http://127.0.0.1:8000 with OpenAPI at /docs.
-Use **--reference** on the experiment script to reproduce the earlier
-comparison and rollback artifact. [Operations](docs/OPERATIONS.md)
-
-## Verification observed
+## Verification
 
 | Command or check | Outcome |
 | --- | --- |
-| uv sync --locked --offline, setup_project.py, dsm-project verify | Passed. The foundation baseline also passed 70 tests. |
-| ruff check src tests scripts and uv lock --check --offline | Passed. |
-| python -m pytest -q with writable local cache and temp directories | **178 passed**. Existing HTTPX deprecation and Windows ZeroMQ warnings were observed. |
-| uv build --offline | Wheel and source distribution built. uv reported a build-backend version warning. |
-| Fresh remote clone at 0ff90b9 | Passed locked installation, kernel setup, template verification, real development retrieval, model rebuild and candidate smoke. Rebuilt the same candidate version. |
-| download_football.py and run_football.py | Six development seasons downloaded, full comparison and candidate artifact written. |
-| run_football.py --reference | Passed and rebuilt the rollback artifact. The trusted MLP reached its iteration limit in one original fold. |
-| verify_football_notebooks.py --figures data/local/sprint04-figures | All nine project notebooks executed from clean kernels. |
-| smoke_football.py for candidate and reference, plus headless Chrome | Passed. Invalid teams and dates were rejected, reordered metadata blocked startup, and the valid artifact recovered. |
-| evaluate_final_football.py --dry-run | Passed. Wrote the 2023–24 development rehearsal and both figures. |
-| Actual 2024–25 evaluation | Intentionally unexecuted pending protocol approval. |
-| Local Docker | Blocked by unavailable Docker. The template container has a GitHub Actions check. |
+| uv sync --locked --offline and uv lock --check --offline | Passed. |
+| ruff check src tests scripts | Passed. |
+| pytest -q in a workspace-local temp directory | **185 passed**. The starting branch passed 178. Existing HTTPX and Windows ZeroMQ warnings remain. |
+| uv build --offline and scripts/smoke_test.py | Wheel and source archive built, template API smoke passed. uv reported a build-backend version warning. |
+| scripts/run_football.py and scripts/smoke_football.py | Candidate rebuilt, scores reproduced exactly apart from timings, API and artifact failure paths passed. |
+| Fresh clone of a1fc81c | New environment installed from the lock. Development retrieval, candidate build, rehearsal and API passed. Metrics matched and the artifact version reproduced as football-project-v1-9d83c9774330. |
+| scripts/verify_football_notebooks.py | All nine football notebooks executed in clean kernels. |
+| Headless Chrome | Desktop matchup, duplicate-club rejection and 320-pixel cold-start presentation passed. |
+| scripts/evaluate_final_football.py --dry-run | 2023–24 rehearsal completed. The approved branch was exercised with a synthetic season and mocked retrieval. |
+| Actual 2024–25 run | Awaiting explicit approval. |
+| Local Docker | Unavailable. The separate GitHub container workflow exercises the template container. |
 
-## Approve and run the held-out test once
-
-The [protocol](docs/FINAL_TEST_PROTOCOL.md) fixes source, features,
-preprocessing, parameters, metrics, safeguards and interpretation. First
-review it and optionally reproduce the recorded 2023–24 rehearsal:
+From a checkout of the project branch, follow the [README](README.md) to
+install with uv, download the six development seasons, run experiments
+and open the project notebooks. To launch the local dashboard after building
+the artifact:
 
 ```sh
-uv run python scripts/evaluate_final_football.py --dry-run
-# Run only after approval
+uv run dsm-project serve --artifact artifacts/football-project
+```
+
+[Dashboard](http://127.0.0.1:8000/) · [API schema](http://127.0.0.1:8000/docs)
+
+## Approve the sealed evaluation
+
+Read the [frozen protocol](docs/FINAL_TEST_PROTOCOL.md). To authorize execution,
+send:
+
+> I approve the frozen 2024–25 final-test protocol. Run the final evaluation
+> once on project/final-rubric-build.
+
+The exact evaluation command, after approval, is:
+
+```sh
 uv run python scripts/evaluate_final_football.py --confirm-final-test 2024-25
 ```
 
-The final command has deliberately not run on real 2024–25 data. The final
-file at the pinned revision was not opened or checked. The branch that
-opens it was tested with a simulated complete season and a mocked
-download. Evidence directories are ignored, and repeat execution against
-an existing evidence directory stops before fetching. Review the reported
-results without tuning on the final season.
+The command reserves `data/local/football-final-evidence`. On success,
+preserve the four outputs under `docs/evidence/final-2024-25/` and link them
+from the README, model card and scientific conclusions. Report the result
+under the frozen acceptance rules. The pinned final object remains unopened,
+so its availability and completeness are pending approval.
 
-## Personal checklist
+## Personal review, merge and submission
 
-1. Read the algorithms and figures, especially the scaling boundary, softmax
-   objective, loss optimization and zero draw recall. Review the AI
-   contribution disclosure. [AI assistance log](docs/AI_ASSISTANCE_LOG.md)
-2. Review and approve the frozen protocol, run it once, and write the
-   final interpretation and limitations.
-3. Check the PR evidence, document your real review, approve the merges,
-   tag if required, and submit by December 15.
+1. Use the [student review guide](STUDENT_REVIEW_GUIDE.md) to review the
+   implementation, notebook conclusions and [AI disclosure](docs/AI_ASSISTANCE_LOG.md).
+   Record your genuine review and any questions.
+2. Approve the protocol and review the one held-out report. Review the
+   results commit and updated public documentation before authorizing integration.
+3. Both PRs are drafts. [PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13)
+   targets `project/football-foundation`, the head of
+   [PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
+   When ready, take #13 out of draft and merge it into the foundation.
+   This updates #11 to contain the full project. Keep
+   `project/football-foundation` available until #11 merges.
+4. Verify the updated #11 diff and checks, take it out of draft, and merge
+   it into `main` after approving the complete result. Verify `main` CI
+   and that the public README and final evidence render.
+5. Submit the GitHub repository by **December 15, 2026**. Create a final
+   release only if required or separately approved.
+
+[Integration branch](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/tree/project/final-rubric-build) ·
+[Current PR #13 checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13/checks)

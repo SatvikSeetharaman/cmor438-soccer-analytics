@@ -31,6 +31,13 @@ DBSCAN can assign ambiguous border points to different reachable clusters
 depending on visit order. None of these conventions warrants comparison
 by raw parameters alone.
 
+The December 12 review reproduced a KNN ordering error when squared
+distances rounded to zero or overflowed. The implementation uses a stable
+Euclidean norm in those ranges and tests ranking at scales of 1e−200 and
+1e200. OLS and PCA now reject unrepresentable intermediate results with
+clear errors before publishing fitted state. Recorded development
+comparisons reproduced exactly apart from timing measurements.
+
 The original SVM requirement is an optional extension under the December
 rubric. A calibrated scikit-learn linear SVM is preserved in the reference
 study. The sprint prioritized the ten explicitly graded families.
