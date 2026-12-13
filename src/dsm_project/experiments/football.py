@@ -65,7 +65,7 @@ def validation_folds(
         yield season, training, holdout
 
 
-def _block_interval(dates: pd.Series, gain: np.ndarray, seed: int) -> list[float]:
+def block_gain_interval(dates: pd.Series, gain: np.ndarray, seed: int) -> list[float]:
     """Resample paired 28-day calendar blocks within one validation season."""
     blocks = dates.map(lambda day: (day - dates.min()).days // 28)
     grouped = pd.DataFrame({"block": blocks.to_numpy(), "gain": gain}).groupby("block")
@@ -76,14 +76,23 @@ def _block_interval(dates: pd.Series, gain: np.ndarray, seed: int) -> list[float
     return np.quantile(totals[:, 0] / totals[:, 1], [0.025, 0.975]).tolist()
 
 
-def _classification_metrics(
+def classification_metrics(
     holdout: pd.DataFrame, probability: np.ndarray, baseline: np.ndarray, seed: int
 ) -> dict:
+    """Score three-way probabilities, paired gains, and classwise reliability."""
     actual = holdout["outcome"]
+    if (
+        probability.shape != (len(actual), len(OUTCOMES))
+        or not np.isfinite(probability).all()
+        or (probability < 0).any()
+        or not np.allclose(probability.sum(axis=1), 1, rtol=0, atol=1e-9)
+    ):
+        raise ValueError("Expected finite normalized probabilities for each match")
     predicted = np.asarray(OUTCOMES)[probability.argmax(axis=1)]
     target = actual.to_numpy()[:, None] == np.asarray(OUTCOMES)
-    row_loss = -(target * np.log(probability.clip(1e-15))).sum(axis=1)
-    prior_loss = -(target * np.log(baseline.clip(1e-15))).sum(axis=1)
+    epsilon = np.finfo(float).eps
+    row_loss = -(target * np.log(probability.clip(epsilon))).sum(axis=1)
+    prior_loss = -(target * np.log(baseline.clip(epsilon))).sum(axis=1)
     confidence = probability.max(axis=1)
     calibration = []
     for low, high in ((0, 0.4), (0.4, 0.55), (0.55, 0.7), (0.7, 1.01)):
@@ -98,19 +107,40 @@ def _classification_metrics(
                     ),
                 }
             )
-    draw_probability = probability[:, OUTCOMES.index("draw")]
-    observed_draw = actual.to_numpy() == "draw"
-    draw_calibration = []
-    for low, high in ((0, 0.15), (0.15, 0.25), (0.25, 0.35), (0.35, 1.01)):
-        mask = (draw_probability >= low) & (draw_probability < high)
-        if mask.any():
-            draw_calibration.append(
-                {
-                    "rows": int(mask.sum()),
-                    "probability": float(draw_probability[mask].mean()),
-                    "observed_rate": float(observed_draw[mask].mean()),
-                }
-            )
+    classwise = {}
+    matrix = confusion_matrix(actual, predicted, labels=OUTCOMES)
+    for index, label in enumerate(OUTCOMES):
+        scores = probability[:, index]
+        observed = target[:, index]
+        bins = []
+        for low, high in (
+            (0, 0.15),
+            (0.15, 0.25),
+            (0.25, 0.35),
+            (0.35, 0.55),
+            (0.55, 1.01),
+        ):
+            mask = (scores >= low) & (scores < high)
+            if mask.any():
+                bins.append(
+                    {
+                        "rows": int(mask.sum()),
+                        "probability": float(scores[mask].mean()),
+                        "observed_rate": float(observed[mask].mean()),
+                    }
+                )
+        predicted_count, observed_count = matrix[:, index].sum(), matrix[index].sum()
+        classwise[label] = {
+            "precision": float(matrix[index, index] / predicted_count)
+            if predicted_count
+            else None,
+            "recall": float(matrix[index, index] / observed_count)
+            if observed_count
+            else None,
+            "predicted": int(predicted_count),
+            "observed": int(observed_count),
+            "calibration": bins,
+        }
     sparse = holdout[["home_recent_games", "away_recent_games"]].min(axis=1) < 5
     ratings = (holdout["home_elo"] - holdout["away_elo"]).abs()
     slices = {}
@@ -128,11 +158,12 @@ def _classification_metrics(
         "balanced_accuracy": balanced_accuracy_score(actual, predicted),
         "brier": float(np.square(probability - target).sum(axis=1).mean()),
         "class_order": OUTCOMES,
-        "confusion": confusion_matrix(actual, predicted, labels=OUTCOMES).tolist(),
+        "confusion": matrix.tolist(),
         "calibration": calibration,
-        "draw_calibration": draw_calibration,
+        "draw_calibration": classwise["draw"]["calibration"],
+        "classwise": classwise,
         "slices": slices,
-        "gain_95_percent_block_interval": _block_interval(
+        "gain_95_percent_block_interval": block_gain_interval(
             holdout["date"], prior_loss - row_loss, seed
         ),
     }
@@ -207,7 +238,7 @@ def run_validation(observations: pd.DataFrame, config: ProjectConfig) -> dict:
                 "residual_p10_p50_p90": np.quantile(
                     residuals, [0.1, 0.5, 0.9]
                 ).tolist(),
-                "gain_95_percent_block_interval": _block_interval(
+                "gain_95_percent_block_interval": block_gain_interval(
                     holdout["date"], baseline_error.to_numpy() - abs(residuals), seed
                 ),
             }
@@ -242,7 +273,7 @@ def run_validation(observations: pd.DataFrame, config: ProjectConfig) -> dict:
                 estimator.fit(train_x, train["outcome"])
             if tuple(estimator.classes_) != OUTCOMES:
                 raise ValueError("Unexpected classification label order")
-            report["classification"][name] = _classification_metrics(
+            report["classification"][name] = classification_metrics(
                 holdout, estimator.predict_proba(holdout_x), baseline, seed
             )
             if name == "small_neural_network":
@@ -253,7 +284,7 @@ def run_validation(observations: pd.DataFrame, config: ProjectConfig) -> dict:
                 )
         svm_probability = _calibrated_margin_probabilities(train, holdout_x)
         report["classification"]["chronologically_calibrated_linear_svm"] = (
-            _classification_metrics(holdout, svm_probability, baseline, seed)
+            classification_metrics(holdout, svm_probability, baseline, seed)
         )
         report["elapsed_seconds"] = round(perf_counter() - start, 3)
         reports[season] = report

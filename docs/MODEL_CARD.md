@@ -1,25 +1,39 @@
-# Model card
+# Historical matchup candidate model card
 
-The local artifact contains scikit-learn multinomial logistic regression
-(C=0.1) and ridge regression (α=10). Both use standardization fit on the
-training partition. The reference demonstration uses 1,140 training matches,
-from 2019–20 through 2021–22. The version, exact feature and class order,
-configuration fingerprint, package version and six archive checksums are
-available through `GET /model`. Rebuild with `scripts/run_football.py`.
+The bundle contains project multinomial softmax and ridge estimators, each
+wrapped in a standardization pipeline. The software stores fitted parameters
+and feature order in a trusted local serialized bundle and publishes its
+version, provenance, hyperparameters, validation metrics and training cutoff
+through /model.
 
-The demo accepts dates in 2022–23 and 2023–24. Pre-match feature values come
-from earlier dates. The model choice uses validation evidence in hindsight.
-The expanding run fits a newer model for the second fold. Its 2023–24 scores
-are comparison evidence and describe a different fit from the local
-historical bundle. The choice favors strong simple reference candidates before
-student implementations are reviewed. The separate heads can imply slightly
-different intuitions about goals and outcomes.
+## Fit and intended use
 
-See the [validation report](VALIDATION_RESULTS.md) for retained models, fold
-sizes, metrics, uncertainty and diagnostics. Positional class probabilities
-use the order away, draw, home. Draw was never the argmax for the selected
-reference in either fold. Confidence reliability changes between years and
-sparse club evidence is small. Historical profiles omit injuries, sub-league
-form and calendar-time decay. The model is exploratory and provides no live
-decision guarantee. No final-test opening or student-model promotion took
-place. See the [operations guide](OPERATIONS.md) for monitoring and rollback.
+The historical bundle fits 1,140 fixtures from 2019–20 to 2021–22. It
+serves 2022–23 and 2023–24 dates to historical analysts. Training ends before
+the earliest supported date. The 2023–24 expansion-fold comparison in the
+research report uses a later fit than the dashboard. For the approved final
+evaluation, the same frozen models and preprocessing were refitted on 1,900
+fixtures through 2023–24. That research fit was evaluated on 380 matches in
+2024–25.
+
+Softmax minimizes mean negative log likelihood plus one half of 0.01 times
+the squared weight norm. Ridge minimizes the sum of squared errors plus
+10 times the squared weight norm. Both intercepts are unpenalized. The two
+heads are fit separately and can convey different aspects of a matchup.
+
+## Evidence, limitations and promotion
+
+Final log loss was 0.9898 versus 1.0799 for training class frequencies.
+Final goal-difference MAE was 1.3452 versus 1.4545 goals for the training
+mean. Both paired gain intervals excluded zero. Draw was never the argmax
+in either validation fold or in the final season. Home-win probabilities
+in the top bin averaged 69.7% against 60.0% observed, and the mean signed
+ridge residual was −0.210 goals. These are descriptive probabilities
+and margin estimates for historical analysis. The low count of cold-start
+fixtures and the absence of lineup, injury and event data limit their use.
+
+The evidence supports considering the models for the stated analyst use
+after personal review. Final scoring did not change the models or the
+historical dashboard bundle. The reference artifact remains the rollback
+target. [Final evaluation](FINAL_EVALUATION.md) ·
+[Development evidence](PROJECT_VALIDATION.md) · [Operations](OPERATIONS.md)

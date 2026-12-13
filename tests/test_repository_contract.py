@@ -46,6 +46,7 @@ def test_student_notebooks_replace_template_prompts() -> None:
         for path in student_notebooks
         if path.name != "00-guided-case-study-template.ipynb"
     ]
+    assert len(project_notebooks) >= 9
     for path in project_notebooks:
         notebook = nbformat.read(path, as_version=4)
         markdown = "\n".join(
@@ -57,6 +58,11 @@ def test_student_notebooks_replace_template_prompts() -> None:
         assert "STUDENT WORK" not in markdown, path.name
         assert "configs/example.toml" not in code, path.name
         assert notebook.metadata.kernelspec.name == "dsm-project"
+        assert all(
+            cell.execution_count is None and not cell.outputs
+            for cell in notebook.cells
+            if cell.cell_type == "code"
+        ), path.name
 
 
 def test_sensitive_and_generated_paths_are_ignored() -> None:

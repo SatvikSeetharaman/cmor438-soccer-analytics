@@ -1,0 +1,328 @@
+{
+  "clubs": 28,
+  "dbscan": {
+    "candidates": [
+      {
+        "border_rows": 12,
+        "clusters": 5,
+        "core_rows": 47,
+        "eps": 0.65,
+        "min_samples": 3,
+        "noise_fraction": 0.5083333333333333,
+        "noise_rows": 61,
+        "silhouette_assigned": 0.09868614250322907
+      },
+      {
+        "border_rows": 16,
+        "clusters": 4,
+        "core_rows": 69,
+        "eps": 0.8,
+        "min_samples": 3,
+        "noise_fraction": 0.2916666666666667,
+        "noise_rows": 35,
+        "silhouette_assigned": 0.2465289846163899
+      },
+      {
+        "border_rows": 13,
+        "clusters": 3,
+        "core_rows": 96,
+        "eps": 1.0,
+        "min_samples": 3,
+        "noise_fraction": 0.09166666666666666,
+        "noise_rows": 11,
+        "silhouette_assigned": 0.34428414426661036
+      },
+      {
+        "border_rows": 4,
+        "clusters": 1,
+        "core_rows": 115,
+        "eps": 1.25,
+        "min_samples": 3,
+        "noise_fraction": 0.008333333333333333,
+        "noise_rows": 1,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 0,
+        "clusters": 1,
+        "core_rows": 119,
+        "eps": 1.5,
+        "min_samples": 3,
+        "noise_fraction": 0.008333333333333333,
+        "noise_rows": 1,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 17,
+        "clusters": 3,
+        "core_rows": 21,
+        "eps": 0.65,
+        "min_samples": 5,
+        "noise_fraction": 0.6833333333333333,
+        "noise_rows": 82,
+        "silhouette_assigned": 0.4000517105970016
+      },
+      {
+        "border_rows": 26,
+        "clusters": 1,
+        "core_rows": 42,
+        "eps": 0.8,
+        "min_samples": 5,
+        "noise_fraction": 0.43333333333333335,
+        "noise_rows": 52,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 17,
+        "clusters": 1,
+        "core_rows": 78,
+        "eps": 1.0,
+        "min_samples": 5,
+        "noise_fraction": 0.20833333333333334,
+        "noise_rows": 25,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 15,
+        "clusters": 1,
+        "core_rows": 104,
+        "eps": 1.25,
+        "min_samples": 5,
+        "noise_fraction": 0.008333333333333333,
+        "noise_rows": 1,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 2,
+        "clusters": 1,
+        "core_rows": 117,
+        "eps": 1.5,
+        "min_samples": 5,
+        "noise_fraction": 0.008333333333333333,
+        "noise_rows": 1,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 8,
+        "clusters": 1,
+        "core_rows": 2,
+        "eps": 0.65,
+        "min_samples": 8,
+        "noise_fraction": 0.9166666666666666,
+        "noise_rows": 110,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 29,
+        "clusters": 2,
+        "core_rows": 18,
+        "eps": 0.8,
+        "min_samples": 8,
+        "noise_fraction": 0.6083333333333333,
+        "noise_rows": 73,
+        "silhouette_assigned": 0.20650680445830047
+      },
+      {
+        "border_rows": 34,
+        "clusters": 1,
+        "core_rows": 55,
+        "eps": 1.0,
+        "min_samples": 8,
+        "noise_fraction": 0.25833333333333336,
+        "noise_rows": 31,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 25,
+        "clusters": 1,
+        "core_rows": 78,
+        "eps": 1.25,
+        "min_samples": 8,
+        "noise_fraction": 0.14166666666666666,
+        "noise_rows": 17,
+        "silhouette_assigned": null
+      },
+      {
+        "border_rows": 15,
+        "clusters": 1,
+        "core_rows": 104,
+        "eps": 1.5,
+        "min_samples": 8,
+        "noise_fraction": 0.008333333333333333,
+        "noise_rows": 1,
+        "silhouette_assigned": null
+      }
+    ],
+    "illustrative_setting": {
+      "border_rows": 17,
+      "clusters": 1,
+      "core_rows": 78,
+      "eps": 1.0,
+      "min_samples": 5,
+      "noise_fraction": 0.20833333333333334,
+      "noise_rows": 25,
+      "silhouette_assigned": null
+    },
+    "isolated_examples": [
+      {
+        "away_attack": 0.8421,
+        "away_defense": 2.4737,
+        "home_attack": 1.0,
+        "home_defense": 3.0,
+        "neighbor_radius": 2.6438,
+        "season": "2023-24",
+        "team": "Sheffield United"
+      },
+      {
+        "away_attack": 1.2632,
+        "away_defense": 2.5263,
+        "home_attack": 1.4737,
+        "home_defense": 1.9474,
+        "neighbor_radius": 1.5696,
+        "season": "2023-24",
+        "team": "Luton Town"
+      },
+      {
+        "away_attack": 0.6316,
+        "away_defense": 2.3684,
+        "home_attack": 0.5263,
+        "home_defense": 1.6316,
+        "neighbor_radius": 1.5051,
+        "season": "2018-19",
+        "team": "Huddersfield Town"
+      },
+      {
+        "away_attack": 2.0526,
+        "away_defense": 2.0,
+        "home_attack": 1.5789,
+        "home_defense": 0.8421,
+        "neighbor_radius": 1.4995,
+        "season": "2019-20",
+        "team": "Chelsea"
+      },
+      {
+        "away_attack": 2.0526,
+        "away_defense": 0.5789,
+        "home_attack": 1.9474,
+        "home_defense": 1.1579,
+        "neighbor_radius": 1.4805,
+        "season": "2021-22",
+        "team": "Chelsea"
+      },
+      {
+        "away_attack": 1.8421,
+        "away_defense": 0.9474,
+        "home_attack": 2.7895,
+        "home_defense": 1.3158,
+        "neighbor_radius": 1.4377,
+        "season": "2022-23",
+        "team": "Arsenal"
+      }
+    ],
+    "raw_distance_matched_eps": 0.4716722452839645,
+    "raw_scaling_noise_jaccard": 0.96,
+    "reference_ari": 1.0,
+    "reference_noise_matches": true
+  },
+  "kmeans": {
+    "candidates": [
+      {
+        "clusters": 2,
+        "inertia": 272.1250212764154,
+        "minimum_seed_ari": 1.0,
+        "silhouette": 0.35387563861835597
+      },
+      {
+        "clusters": 3,
+        "inertia": 211.28734447427001,
+        "minimum_seed_ari": 0.9695752656940224,
+        "silhouette": 0.2778628960217311
+      },
+      {
+        "clusters": 4,
+        "inertia": 171.85369217182182,
+        "minimum_seed_ari": 0.8993069715349458,
+        "silhouette": 0.2543016635733114
+      },
+      {
+        "clusters": 5,
+        "inertia": 145.8532066756871,
+        "minimum_seed_ari": 0.6348989509798206,
+        "silhouette": 0.2569391811028631
+      }
+    ],
+    "group_mean_goals_per_game": {
+      "0": {
+        "away_attack": 1.0428070175438595,
+        "away_defense": 1.7494736842105263,
+        "home_attack": 1.2343859649122808,
+        "home_defense": 1.4785964912280702
+      },
+      "1": {
+        "away_attack": 1.7298245614035086,
+        "away_defense": 1.2549707602339182,
+        "home_attack": 2.113450292397661,
+        "home_defense": 1.0035087719298246
+      }
+    },
+    "group_size": [
+      75,
+      45
+    ],
+    "raw_scaling_ari": 0.8695109140687681,
+    "reference_ari": 1.0,
+    "reference_inertia": 272.1250212764154,
+    "selected_k_by_silhouette": 2
+  },
+  "leave_one_club_out": {
+    "dbscan_median_noise_jaccard": 0.9591666666666667,
+    "dbscan_minimum_noise_jaccard": 0.75,
+    "kmeans_median_ari": 1.0,
+    "kmeans_minimum_ari": 0.8300914729548908,
+    "omitted_clubs": 28
+  },
+  "pca": {
+    "first_two_loadings": {
+      "away_attack": [
+        0.52359439185378,
+        0.489015187616565
+      ],
+      "away_defense": [
+        -0.46133992097362697,
+        0.6220241167459998
+      ],
+      "home_attack": [
+        0.5343691012445043,
+        0.4383814353596255
+      ],
+      "home_defense": [
+        -0.476931917332504,
+        0.4263471139795927
+      ]
+    },
+    "mean_only_rmse_sd": 0.9958246164193104,
+    "raw_first_two_variance_ratio": [
+      0.6928859761649607,
+      0.1518860517484608
+    ],
+    "reference_projector_error": 2.5543613217578082e-15,
+    "two_component_rmse_sd": 0.4173920644014516,
+    "variance_ratio": [
+      0.6701967067584008,
+      0.15412315667826573,
+      0.12070025153813035,
+      0.05497988502520301
+    ]
+  },
+  "rows": 120,
+  "scope": "retrospective development-season scoring profiles",
+  "seasons": [
+    "2018-19",
+    "2019-20",
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24"
+  ],
+  "seed": 438
+}

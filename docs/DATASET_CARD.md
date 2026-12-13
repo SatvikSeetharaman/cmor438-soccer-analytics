@@ -54,6 +54,8 @@ revision and name normalization can affect identity and measurements.
 2018–19 initializes history. The first fold fits 2019–20 through 2021–22 and
 validates 2022–23. The second expands through 2022–23 and validates 2023–24.
 Each validation date can use previous dates' scores under a sequential
-historical replay. The 2024–25 final season was never downloaded or scored in
-this sprint. Raw files are ignored under `data/local/openfootball`. CI uses
-constructed fixtures with no credentials or research claims.
+historical replay. The approved December 13 run retrieved and scored all 380
+fixtures from 2024–25 at the same pinned source revision. Development
+commands continue to use only the original six seasons. Raw development
+files are ignored under `data/local/openfootball`. CI uses constructed
+fixtures without credentials. [Final source and checksum](evidence/final-2024-25/PROVENANCE.md)

@@ -4,12 +4,12 @@ import argparse
 import hashlib
 import json
 from datetime import UTC, datetime
-from urllib.request import urlopen
 
 from dsm_project.config import load_config
 from dsm_project.data.openfootball import (
     data_directory,
     development_seasons,
+    fetch_fixture_file,
     parse_season,
     source_url,
 )
@@ -26,10 +26,7 @@ def main() -> None:
     files = {}
     for season in development_seasons(config):
         url = source_url(config, season)
-        with urlopen(url, timeout=20) as response:
-            content = response.read(1_000_001)
-        if len(content) > 1_000_000:
-            raise ValueError(f"Fixture file exceeds the 1 MB budget: {season}")
+        content = fetch_fixture_file(url)
         rows = parse_season(content, season)
         files[season] = content
         manifest["files"][season] = {

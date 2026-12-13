@@ -1,5 +1,53 @@
 # Development progress
 
+## December 13 final evaluation
+
+- Ran the approved 2024–25 evaluation once at the frozen commit. Both
+  baseline gains were positive and both paired intervals excluded zero.
+- Preserved the [report, plots and provenance](docs/evidence/final-2024-25/SUMMARY.md)
+  and recorded calibration, margin bias and subgroup limitations.
+- Updated the reproduction path for a default-branch checkout after the
+  stacked PRs are merged. Personal review and integration remain pending.
+- Passed 185 tests, nine clean notebook kernels, lint, lockfile validation,
+  build, CLI and API smoke checks. Verified the preserved outputs and
+  frozen provenance directly without rerunning the final evaluation.
+
+## December 12 submission review
+
+- Audited the December 2 rubric against code, tests and all nine case studies.
+- Fixed extreme-scale distance errors and added numerical guards for OLS
+  and PCA. Updated the project notebooks and replay dashboard.
+- Enforced the published frozen settings, archived checksums and final
+  evidence destination. Rehearsed only on 2023–24 and synthetic data.
+- Added the student review guide and clarified stacked integration order.
+- Passed 185 tests and nine clean football notebook kernels. The clean clone
+  reproduced the development results, final-protocol rehearsal and API smoke.
+
+## December 4 final rubric sprint
+
+- Verified the public origin, existing issues #7–10, and open draft PR #11.
+  Created the final rubric branch from the up-to-date soccer foundation.
+- Implemented and registered the ten required algorithm families. Ran
+  real expanding validation with trusted controls and retained negative
+  findings. The provisional local product now uses project softmax and ridge.
+- Rehearsal and held-out code are separate from the development downloader.
+  The December 4 sprint used fixture and validation dry runs.
+- Ran all nine case studies from clean kernels and exported the selection
+  figure. The full estimator comparison retains 28 fixed candidates,
+  two additional stochastic seeds, and Elo/form ablations.
+- Exercised the project bundle, compatible recovery, reference rollback
+  and headless Chrome. Generated a real screenshot and structured logs.
+- Re-downloaded six development files only. The closed 2024–25 path was
+  tested with a mocked download. The real dry run used 2023–24.
+- [Final handoff](FINAL_HANDOFF.md) supersedes the November checkpoint.
+- Full local verification passed 178 tests. The integration branch is
+  pushed with [stacked draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
+- The fresh clone reproduced candidate version
+  `football-project-v1-868c65d0c070`. Quality checks for pushes and the PR,
+  plus the template container health check, passed at `0ff90b9`.
+
+## November foundation sprint
+
 - Found the existing course template on `main` with a clean working tree and
   the intended GitHub origin. The restricted shell could not verify GitHub
   CLI auth. The authorized connection verified the repository and login.
@@ -24,7 +72,7 @@
   `football-reference-v1-f5a6e664a223`. The 70-test suite and Ruff passed.
 - [Morning handoff](MORNING_HANDOFF.md) links the GitHub work and reproduction
   instructions. The next work is independent student implementation and
-  reviewed model selection. Keep 2024–25 sealed until the protocol is frozen.
+  reviewed model selection. The November sprint kept 2024–25 outside development.
 - Pushed the workstream branch and opened
   [draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
   GitHub issues #7–10 track the foundation and follow-up work.

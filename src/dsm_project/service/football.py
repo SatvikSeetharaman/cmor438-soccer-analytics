@@ -6,6 +6,7 @@ from pathlib import Path
 from time import perf_counter
 from uuid import uuid4
 
+import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
@@ -163,11 +164,20 @@ def create_football_app(bundle: ModelBundle) -> FastAPI:
             for side in ("home", "away")
         }
         probabilities = model.predict_proba(features)[0]
+        difference = float(model.predict_difference(features)[0])
+        if (
+            probabilities.shape != (len(OUTCOMES),)
+            or not np.isfinite(probabilities).all()
+            or (probabilities < 0).any()
+            or not np.isclose(probabilities.sum(), 1, rtol=0, atol=1e-9)
+            or not np.isfinite(difference)
+        ):
+            raise HTTPException(500, "The model returned an invalid prediction.")
         return MatchupResponse(
             request_id=request.state.request_id,
             artifact_version=version,
             probabilities=dict(zip(OUTCOMES, probabilities, strict=True)),
-            goal_difference=float(model.predict_difference(features)[0]),
+            goal_difference=difference,
             home_profile=profiles["home"],
             away_profile=profiles["away"],
         )
