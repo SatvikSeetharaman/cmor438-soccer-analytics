@@ -16,7 +16,8 @@ through 2021–22. The second also fits 2022–23. Each predicts the
 next season with a scaler fitted only on training. Previous validation
 dates can update ratings and form, while estimator weights stay fixed.
 The local API uses the first fold's trained model for both replay seasons.
-The final protocol calls for a separate fit through 2023–24 after approval.
+The final evaluation used a separate fit through 2023–24 and measured all
+380 matches in 2024–25. [Final results](docs/FINAL_EVALUATION.md)
 [Study runner](src/dsm_project/experiments/project_models.py) ·
 [Artifact](src/dsm_project/artifacts/football.py) ·
 [Final protocol](docs/FINAL_TEST_PROTOCOL.md)
@@ -72,4 +73,4 @@ a longer chronological comparison and richer pre-match features.
   unknown club history make sense for a historical matchup.
 - [ ] Review the [AI disclosure](docs/AI_ASSISTANCE_LOG.md), confirm which
   material you personally reviewed, and follow the
-  [submission handoff](FINAL_HANDOFF.md) for approval and integration.
+  [submission handoff](FINAL_HANDOFF.md) for integration and submission.

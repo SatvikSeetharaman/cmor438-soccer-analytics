@@ -38,11 +38,11 @@ data coverage grounds. Direct SVM is optional under the December rubric.
 Use expanding folds with MAE for signed goal difference, log loss for
 probabilities, and secondary RMSE, R-squared, Brier, balanced accuracy,
 confusion, confidence and subgroup diagnostics. Compare paired errors by
-28-day calendar blocks. Rank preliminary candidates by the mean validation
-metric, keeping all candidates. For course promotion, freeze the scope,
-metrics, dependence checks, and acceptance thresholds with genuine review
-before touching 2024–25. Validate classwise reliability and sparse clubs
-before drawing conclusions about live use.
+28-day calendar blocks. Development results retain all candidates. The
+approved 2024–25 run applied the fixed scope, metrics, dependence checks
+and acceptance criteria. The historical analyst use is supported by
+aggregate gains, with limits for draw decisions, overconfident home-win
+estimates, and sparse histories. [Final evaluation](FINAL_EVALUATION.md)
 
 ## Interface and responsible use
 

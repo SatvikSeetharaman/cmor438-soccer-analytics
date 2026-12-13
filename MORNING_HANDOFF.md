@@ -64,7 +64,8 @@ loss improved from 1.057 to 0.996 in 2022–23 and from 1.054 to 0.928 in
 Logistic never ranked a draw first. PCA's first two components explained
 about 82% of profile variance, with only moderate clustering separation.
 These are real validation and descriptive results. The synthetic fixtures
-are confined to tests. The 2024–25 final season is untouched.
+are confined to tests. For subsequent final-season results, see the
+[December evaluation](docs/FINAL_EVALUATION.md).
 
 ## Verification and course status
 
@@ -95,5 +96,5 @@ walks through Elo, regression and softmax and lists verification exercises.
    expectations with Professor Dávila.
 2. Reproduce one lagged feature row by hand, then independently implement
    and verify the first approved student estimator.
-3. Audit draw calibration, agree on model acceptance and uncertainty rules,
-   and freeze the selection protocol before opening 2024–25.
+3. Audit draw calibration and agree on acceptance and uncertainty rules.
+   The December sprint completed the [frozen final evaluation](docs/FINAL_EVALUATION.md).

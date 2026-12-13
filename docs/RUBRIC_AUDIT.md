@@ -1,8 +1,9 @@
-# December 2 rubric audit · independent review on December 12
+# December 2 rubric audit · updated December 13
 
 This audit uses the rubric and December 15 submission date supplied by
 the owner. It records repository evidence without assigning a grade.
-Personal review, holdout approval and submission remain owner decisions.
+The owner approved the completed final evaluation. Personal review,
+integration approval and submission remain owner decisions.
 
 | Requirement | Current evidence |
 | --- | --- |
@@ -30,7 +31,7 @@ Personal review, holdout approval and submission remain owner decisions.
 | **Data, evaluation and professional judgment · 5 points** | |
 | Provenance, license, timing and leakage prevention | [Shasum manifest](evidence/football-source-manifest.json), [prior-date update code](../src/dsm_project/data/football_features.py), [validation split](../src/dsm_project/experiments/football.py) and [dataset coverage and licensing](DATASET_CARD.md). |
 | Appropriate metrics, imbalance, subgroups and uncertainty | [Development report](PROJECT_VALIDATION.md) includes class priors, draw confusion and reliability, Elo gaps, sparse history, paired blocks, repeated seeds and ablations. Profiles discuss scaling, repeated teams and non-causal interpretation. |
-| Frozen final protocol and honest limitations | [Final protocol](FINAL_TEST_PROTOCOL.md) checks revision, files, split, model parameters and run-once destination. Actual holdout results are pending explicit approval. |
+| Frozen final protocol and honest limitations | The [final protocol](FINAL_TEST_PROTOCOL.md) governed the single approved run. [Final interpretation](FINAL_EVALUATION.md) records both baseline gains, draw failure, calibration and residual limits. [Provenance](evidence/final-2024-25/PROVENANCE.md) ties the outputs to the frozen code and source. |
 | **Git and collaboration evidence · 5 points** | |
 | Meaningful branch/commit history, PR evidence, contribution disclosure | [Foundation PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11), [stacked PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13), [AI and contribution record](AI_ASSISTANCE_LOG.md), and [integration sequence](../FINAL_HANDOFF.md). Personal review remains pending. |
 
@@ -50,4 +51,4 @@ Personal review, holdout approval and submission remain owner decisions.
   table easier to read on a narrow viewport.
 
 The [final handoff](../FINAL_HANDOFF.md) records execution results, the
-personal review decision, and the gated merge and submission order.
+pending personal review, and the merge and submission order.

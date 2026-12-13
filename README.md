@@ -10,7 +10,23 @@ The project compares models from historical averages through ensembles and
 a neural network. Season-by-season evaluation shows where added complexity
 helped and where it fell short.
 
-## Results on two chronological validation seasons
+## Results
+
+The approved 2024–25 final evaluation used all 380 fixtures. The frozen
+models were fitted on 1,900 earlier fixtures.
+
+| Final-test metric | Training baseline | Project model | Gain [paired 95% interval] |
+| --- | ---: | ---: | ---: |
+| Three-way log loss | 1.0799 | 0.9898 | +0.0900 [+0.0541, +0.1306] |
+| Goal-difference MAE (goals) | 1.4545 | 1.3452 | +0.1093 [+0.0194, +0.1952] |
+
+Both gains met the frozen quantitative criteria. Softmax never ranked a draw
+first despite 93 actual draws, and its highest home-win probability bin was
+overconfident. Ridge overestimated the signed home margin by 0.21 goals on
+average. [Final interpretation](docs/FINAL_EVALUATION.md) ·
+[Generated report and figures](docs/evidence/final-2024-25/SUMMARY.md)
+
+### Development validation
 
 | Metric | 2022–23 | 2023–24 |
 | --- | ---: | ---: |
@@ -22,8 +38,8 @@ helped and where it fell short.
 Draw was never the top-probability class for softmax. The neural network
 performed slightly better in 2022–23 and slightly worse in 2023–24. Ridge
 and softmax are the historical product candidates because of their
-validation performance and readable parameterizations. The held-out
-2024–25 season remains sealed. [Results and limitations](docs/PROJECT_VALIDATION.md)
+validation performance and readable parameterizations.
+[Development results and limitations](docs/PROJECT_VALIDATION.md)
 
 ![Draw calibration across the two validation seasons](docs/evidence/draw-reliability.png)
 
@@ -35,7 +51,6 @@ and select the **DSM Project** kernel when opening notebooks.
 ```sh
 git clone https://github.com/SatvikSeetharaman/cmor438-soccer-analytics.git
 cd cmor438-soccer-analytics
-git switch project/final-rubric-build
 uv sync --locked
 uv run python scripts/setup_project.py
 uv run python scripts/download_football.py
@@ -65,10 +80,11 @@ uv run python scripts/evaluate_final_football.py --dry-run
 ```
 
 The standard test suite uses offline fixtures. The project notebook verifier
-uses the six downloaded public development seasons. To rebuild the rollback
-bundle and the preliminary scikit-learn experiments, repeat the experiment
-command with **--reference**. The final-test command requires explicit
-owner confirmation. [Final-test protocol](docs/FINAL_TEST_PROTOCOL.md)
+and the commands above use the six development seasons. The dry run evaluates
+the 2023–24 validation fold. The completed final results are included in the
+repository. To rebuild the rollback bundle and preliminary scikit-learn
+experiments, repeat the experiment command with **--reference**.
+[Final-test protocol](docs/FINAL_TEST_PROTOCOL.md)
 The local checks and integration order are documented in the
 [submission handoff](FINAL_HANDOFF.md). [GitHub checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13/checks)
 

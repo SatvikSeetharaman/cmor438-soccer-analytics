@@ -1,109 +1,72 @@
-# Final handoff · December 12, 2026
+# Final handoff · December 13, 2026
 
-The Football Intelligence Engine is ready for your personal review and
-approval of the sealed evaluation. The ten required algorithm families,
-nine teaching notebooks, project API and historical dashboard are in the
-integration branch. The December 12 audit covered the rubric, numerical
-contracts, scientific isolation, teaching clarity and submission workflow.
-The supplied deadline is December 15, 2026. [Rubric audit](docs/RUBRIC_AUDIT.md) ·
+The single approved 2024–25 final evaluation is complete. The Football
+Intelligence Engine has ten required algorithm families, nine teaching
+notebooks, a versioned local API, and a historical matchup dashboard.
+The final report and provenance are included in the repository. Personal
+review and integration approval remain with the owner. The supplied
+submission deadline is December 15, 2026. [Rubric audit](docs/RUBRIC_AUDIT.md) ·
 [Student review guide](STUDENT_REVIEW_GUIDE.md)
 
-## What changed in the submission review
+## Final evaluation
 
-- KNN now preserves distance order when squaring would overflow or round
-  distances to zero. OLS and PCA report actionable errors when a computation
-  cannot be represented at the input scale.
-- The final runner checks the documented source revision, development
-  checksums, split, scaler, and estimator parameters before retrieval.
-  It writes a review summary, JSON with provenance, reliability figure,
-  and residual figure under one guarded destination.
-- Notebook 01 derives the Elo update. Notebook 03 explains the observed
-  draw ranking with a fitted probability-gap calculation. The dashboard
-  labels missing historical form and works at 320 pixels.
+| Metric | Training baseline | Frozen model | Gain [paired 95% interval] |
+| --- | ---: | ---: | ---: |
+| Three-way log loss | 1.0799 | 0.9898 | +0.0900 [+0.0541, +0.1306] |
+| Goal-difference MAE (goals) | 1.4545 | 1.3452 | +0.1093 [+0.0194, +0.1952] |
 
-[Algorithm and test map](docs/ALGORITHM_VERIFICATION.md) ·
-[Development-only rehearsal](docs/evidence/protocol-rehearsal/SUMMARY.md) ·
-[Dashboard preview](docs/evidence/project-dashboard.png)
+The refit used 1,900 earlier fixtures and evaluated all 380 final fixtures.
+Both primary scores improved and both paired intervals excluded zero.
+For the stated exploratory analyst use the evidence supports considering
+promotion after personal review. The highest home-win probability bin
+averaged 69.7% predicted versus 60.0% observed. Draw was never ranked first,
+including in 93 actual draws. Ridge overestimated the signed home margin
+by 0.210 goals on average. Rates for teams with sparse prior history have
+only five matches of evidence. Model selection and settings were frozen
+before retrieval.
 
-## What the development data showed
+[Interpretation and acceptance criteria](docs/FINAL_EVALUATION.md) ·
+[Generated report and plots](docs/evidence/final-2024-25/SUMMARY.md) ·
+[JSON](docs/evidence/final-2024-25/report.json) ·
+[Provenance](docs/evidence/final-2024-25/PROVENANCE.md)
 
-| Metric | 2022–23 | 2023–24 |
-| --- | ---: | ---: |
-| Class-frequency log loss → softmax | 1.0575 → 0.9960 | 1.0544 → 0.9284 |
-| Training-mean MAE → ridge | 1.4635 → 1.3670 | 1.6029 → 1.3671 |
-| Closest draw came to outranking both win classes | 2.24 pp behind | 2.05 pp behind |
+## Reproduction and verification
 
-The neural model's small advantage reversed between seasons. Softmax and
-ridge are the reproducible candidates. The short cold-start slices and
-approximate paired-block intervals limit the conclusions. The first two
-principal components kept 82.4% of standardized profile variance, and the
-chosen two-group K-means fit had silhouette 0.354. [Full validation](docs/PROJECT_VALIDATION.md)
+Use the [README](README.md) to install, retrieve the six development
+seasons, run the experiments and launch the dashboard. The instructions
+use the default branch of the submitted repository. The grader can
+inspect the recorded final output directly. The development rehearsal in
+the README uses 2023–24.
 
-## Verification
+The December 12 fresh clone reproduced the build, configuration and
+development scores. The approved December 13 run executed at
+`c42543d`, with the exact command and hashes in the provenance record.
+The local dashboard continues to use its earlier fit through May 2022.
+Its browser and API checks were verified during the submission review.
+[Dashboard preview](docs/evidence/project-dashboard.png) ·
+[PR verification](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13/checks)
 
-| Command or check | Outcome |
-| --- | --- |
-| uv sync --locked --offline and uv lock --check --offline | Passed. |
-| ruff check src tests scripts | Passed. |
-| pytest -q in a workspace-local temp directory | **185 passed**. The starting branch passed 178. Existing HTTPX and Windows ZeroMQ warnings remain. |
-| uv build --offline and scripts/smoke_test.py | Wheel and source archive built, template API smoke passed. uv reported a build-backend version warning. |
-| scripts/run_football.py and scripts/smoke_football.py | Candidate rebuilt, scores reproduced exactly apart from timings, API and artifact failure paths passed. |
-| Fresh clone of a1fc81c | New environment installed from the lock. Development retrieval, candidate build, rehearsal and API passed. Metrics matched and the artifact version reproduced as football-project-v1-9d83c9774330. |
-| scripts/verify_football_notebooks.py | All nine football notebooks executed in clean kernels. |
-| Headless Chrome | Desktop matchup, duplicate-club rejection and 320-pixel cold-start presentation passed. |
-| scripts/evaluate_final_football.py --dry-run | 2023–24 rehearsal completed. The approved branch was exercised with a synthetic season and mocked retrieval. |
-| Actual 2024–25 run | Awaiting explicit approval. |
-| Local Docker | Unavailable. The separate GitHub container workflow exercises the template container. |
-
-From a checkout of the project branch, follow the [README](README.md) to
-install with uv, download the six development seasons, run experiments
-and open the project notebooks. To launch the local dashboard after building
-the artifact:
-
-```sh
-uv run dsm-project serve --artifact artifacts/football-project
-```
-
-[Dashboard](http://127.0.0.1:8000/) · [API schema](http://127.0.0.1:8000/docs)
-
-## Approve the sealed evaluation
-
-Read the [frozen protocol](docs/FINAL_TEST_PROTOCOL.md). To authorize execution,
-send:
-
-> I approve the frozen 2024–25 final-test protocol. Run the final evaluation
-> once on project/final-rubric-build.
-
-The exact evaluation command, after approval, is:
-
-```sh
-uv run python scripts/evaluate_final_football.py --confirm-final-test 2024-25
-```
-
-The command reserves `data/local/football-final-evidence`. On success,
-preserve the four outputs under `docs/evidence/final-2024-25/` and link them
-from the README, model card and scientific conclusions. Report the result
-under the frozen acceptance rules. The pinned final object remains unopened,
-so its availability and completeness are pending approval.
+December 13 verification passed 185 tests, all nine clean-kernel notebooks,
+Ruff, lockfile validation, the package build, CLI verification, and the
+template, candidate and rollback API smoke checks. The published evidence
+matches the original outputs, with standard Git line endings for text.
+The model code, config, lockfile and notebook code cells match the frozen commit.
 
 ## Personal review, merge and submission
 
-1. Use the [student review guide](STUDENT_REVIEW_GUIDE.md) to review the
-   implementation, notebook conclusions and [AI disclosure](docs/AI_ASSISTANCE_LOG.md).
-   Record your genuine review and any questions.
-2. Approve the protocol and review the one held-out report. Review the
-   results commit and updated public documentation before authorizing integration.
-3. Both PRs are drafts. [PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13)
-   targets `project/football-foundation`, the head of
-   [PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
-   When ready, take #13 out of draft and merge it into the foundation.
-   This updates #11 to contain the full project. Keep
-   `project/football-foundation` available until #11 merges.
-4. Verify the updated #11 diff and checks, take it out of draft, and merge
-   it into `main` after approving the complete result. Verify `main` CI
-   and that the public README and final evidence render.
-5. Submit the GitHub repository by **December 15, 2026**. Create a final
-   release only if required or separately approved.
-
-[Integration branch](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/tree/project/final-rubric-build) ·
-[Current PR #13 checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13/checks)
+1. Review the implementation and notebook conclusions using the
+   [student review guide](STUDENT_REVIEW_GUIDE.md). Read the final test
+   diagnostics and the [AI assistance log](docs/AI_ASSISTANCE_LOG.md).
+   Record your genuine personal review and any questions.
+2. Review the result commit and checks on [draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
+   Once you approve integration, mark #13 ready and merge it into
+   `project/football-foundation`. Keep that branch until the next merge.
+3. Review the updated [draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11),
+   which targets `main` from `project/football-foundation`. Check its
+   updated diff and CI, mark it ready, then merge it into `main`.
+4. Confirm the default branch is `main`, the post-merge checks pass, and
+   the public README links to the final report, plots and JSON. Follow
+   the README from a plain clone. Create a tag or release only if
+   required by the course or separately approved.
+5. Submit the [GitHub repository URL](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics)
+   through the course submission channel by **December 15, 2026**.

@@ -82,6 +82,7 @@ had the largest fifth-neighbor radius. Noise indicates local isolation
 in the four chosen rates, with outcomes sensitive to distance scale
 and density settings. [Profile evidence](evidence/project-profiles.json)
 
-The [frozen protocol](FINAL_TEST_PROTOCOL.md) was run only as a 2023–24
-rehearsal. The [December 12 rehearsal](evidence/protocol-rehearsal/SUMMARY.md)
-shows the exact report format and development-only evidence.
+The December 12 [rehearsal](evidence/protocol-rehearsal/SUMMARY.md) used
+2023–24 only. The approved December 13 final run applied the frozen choices
+to 2024–25. Its results and acceptance judgment are reported separately.
+[Final evaluation](FINAL_EVALUATION.md)

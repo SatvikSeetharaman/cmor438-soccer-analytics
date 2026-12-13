@@ -1,12 +1,20 @@
 # AI assistance log
 
+## December 13, 2026
+
+The repository owner explicitly approved the frozen 2024–25 protocol. Codex
+ran the evaluation once, preserved the outputs and provenance, interpreted
+the results against the existing criteria, and verified and updated the
+repository documentation. The frozen models were not tuned or changed.
+Personal review and integration approval remain with the owner.
+
 ## December 12, 2026
 
 Codex audited the implementations and nine notebooks against the supplied
 rubric, strengthened numerical checks and the sealed runner, wrote the review
 guide, revised the dashboard, and ran the local and reproducibility checks.
-The rubric audit links the implementation and evidence. Personal owner review
-and approval of the sealed evaluation remain pending.
+The rubric audit links the implementation and evidence. At the close of the
+December 12 review, the final evaluation was awaiting approval.
 
 ## December 4, 2026
 

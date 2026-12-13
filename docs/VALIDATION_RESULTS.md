@@ -3,7 +3,8 @@
 This is preliminary scikit-learn reference evidence based on real openfootball
 fixtures. The folds trained on 1,140 and 1,520 matches respectively and each
 validated on 380. The [machine-readable report](evidence/reference-validation.json)
-retains all candidates and subgroup metrics. The final test is sealed.
+retains all candidates and subgroup metrics. The frozen project models'
+2024–25 test is documented separately. [Final evaluation](FINAL_EVALUATION.md)
 
 | Model and metric | 2022–23 | 2023–24 |
 | --- | ---: | ---: |

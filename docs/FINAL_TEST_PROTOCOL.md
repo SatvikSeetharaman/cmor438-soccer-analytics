@@ -1,12 +1,13 @@
-# Frozen final-test protocol for owner approval · December 12, 2026
+# Frozen final-test protocol · approved and executed December 13, 2026
 
-The final partition is **2024–25 English Premier League**. During the
-December sprint it stayed sealed. The development runner and downloader
-exclude it. The intended frozen source is the 2024–25 en.1.json object at
-openfootball commit e6744429ee395bc86f247348c6184bb08d4eb361. Availability
-and completeness of those held-out bytes remain unverified until approval.
-A missing or malformed object stops the run. Resolve source availability
-and record any revision amendment before examining outcomes.
+The **2024–25 English Premier League** is the final partition. The approved
+run retrieved and validated the complete 380-fixture season from the 2024–25
+en.1.json object at openfootball commit
+e6744429ee395bc86f247348c6184bb08d4eb361. The development runner and downloader
+continue to exclude this season. The procedure below matches the
+[exact approved version](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/blob/c42543d73b9be6449a9284774facf5bba98491be/docs/FINAL_TEST_PROTOCOL.md).
+[Final evaluation](FINAL_EVALUATION.md) ·
+[Recorded provenance](evidence/final-2024-25/PROVENANCE.md)
 
 ## Frozen procedure
 
@@ -45,34 +46,19 @@ and record any revision amendment before examining outcomes.
    development draw recall at argmax. Retain any disappointing numbers
    and do not retune on the held-out season.
 
-## Rehearsal and approved execution
+## Recorded execution and development reproduction
 
-To authorize the held-out run, send this instruction:
+The final runner checked the approval flag, source revision, six development
+checksums, split and solver parameters before retrieval. It reserved
+`data/local/football-final-evidence` and produced the four files preserved
+under [final evidence](evidence/final-2024-25/SUMMARY.md). The exact command
+and input/code hashes are in the [run record](evidence/final-2024-25/PROVENANCE.md)
+and [JSON report](evidence/final-2024-25/report.json).
 
-> I approve the frozen 2024–25 final-test protocol. Run the final evaluation
-> once on project/final-rubric-build.
-
-```sh
-uv run python scripts/evaluate_final_football.py --dry-run
-# After approving this protocol and reviewing the code
-uv run python scripts/evaluate_final_football.py --confirm-final-test 2024-25
-```
-
-The rehearsal replays the 2023–24 validation fold only. For the final
-command, the exact confirmation, source revision, six development
-checksums, split and solver parameters are checked before retrieval.
-The runner reserves `data/local/football-final-evidence` and stops if
-that directory already exists. The output override applies only to
-rehearsals. Preserve the directory and inspect any error before approving
-a further attempt.
-
-On success, preserve `SUMMARY.md`, `report.json`, `reliability.png`,
-and `residuals.png` together. The Markdown summarizes the primary gains
-and links the machine-readable classwise and subgroup evidence. The JSON
-records the config, lockfile, protocol, input and implementation hashes.
-Publish the checked outputs under `docs/evidence/final-2024-25/` and link
-them from the README, model card and scientific conclusions. The usual
-raw data and local artifacts stay ignored.
+The development rehearsal can be reproduced with
+`uv run python scripts/evaluate_final_football.py --dry-run`. It uses the
+2023–24 validation fold. The published results are the single approved
+held-out run.
 
 The historical dashboard uses a different fit ending in May 2022 to keep
 both supported validation seasons out of its training window.

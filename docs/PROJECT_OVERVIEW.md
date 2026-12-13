@@ -9,8 +9,10 @@ also includes a separate exploration of completed club-season profiles.
 
 - [Dataset card](DATASET_CARD.md) documents provenance and date-batched features.
 - [Project validation](PROJECT_VALIDATION.md) covers benchmarks, ablations,
-  failure patterns and uncertainty. The final season remains sealed.
+  failure patterns and uncertainty.
+- [Final evaluation](FINAL_EVALUATION.md) reports the approved 2024–25
+  results and how they compare with the frozen acceptance criteria.
 - [Verification](ALGORITHM_VERIFICATION.md) ties the direct implementations
   to tests, trusted checks and applied notebooks.
 - [Operations](OPERATIONS.md) describes verification, diagnostics and recovery.
-- [Final handoff](../FINAL_HANDOFF.md) lists the remaining approval and release steps.
+- [Final handoff](../FINAL_HANDOFF.md) lists personal review, merge and submission steps.

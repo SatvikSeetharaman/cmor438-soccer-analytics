@@ -1,5 +1,17 @@
 # Development progress
 
+## December 13 final evaluation
+
+- Ran the approved 2024–25 evaluation once at the frozen commit. Both
+  baseline gains were positive and both paired intervals excluded zero.
+- Preserved the [report, plots and provenance](docs/evidence/final-2024-25/SUMMARY.md)
+  and recorded calibration, margin bias and subgroup limitations.
+- Updated the reproduction path for a default-branch checkout after the
+  stacked PRs are merged. Personal review and integration remain pending.
+- Passed 185 tests, nine clean notebook kernels, lint, lockfile validation,
+  build, CLI and API smoke checks. Verified the preserved outputs and
+  frozen provenance directly without rerunning the final evaluation.
+
 ## December 12 submission review
 
 - Audited the December 2 rubric against code, tests and all nine case studies.
@@ -19,7 +31,7 @@
   real expanding validation with trusted controls and retained negative
   findings. The provisional local product now uses project softmax and ridge.
 - Rehearsal and held-out code are separate from the development downloader.
-  Only fixture and validation dry runs are authorized for this sprint.
+  The December 4 sprint used fixture and validation dry runs.
 - Ran all nine case studies from clean kernels and exported the selection
   figure. The full estimator comparison retains 28 fixed candidates,
   two additional stochastic seeds, and Elo/form ablations.
@@ -60,7 +72,7 @@
   `football-reference-v1-f5a6e664a223`. The 70-test suite and Ruff passed.
 - [Morning handoff](MORNING_HANDOFF.md) links the GitHub work and reproduction
   instructions. The next work is independent student implementation and
-  reviewed model selection. Keep 2024–25 sealed until the protocol is frozen.
+  reviewed model selection. The November sprint kept 2024–25 outside development.
 - Pushed the workstream branch and opened
   [draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
   GitHub issues #7–10 track the foundation and follow-up work.

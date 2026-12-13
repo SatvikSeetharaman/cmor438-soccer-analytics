@@ -12,8 +12,9 @@ mathematical, product and documentation expectations.
 - The historical-matchup product, pinned development archive and operational
   evidence satisfy the early milestones. The full team-profile investigation
   is exploratory and stays separate from prospective features.
-- Genuine personal review and the frozen held-out run remain before
-  integration, candidate promotion and any final tagged release.
+- The [frozen held-out run](FINAL_EVALUATION.md) is complete. Genuine
+  personal review remains before integration, candidate promotion and any
+  final tagged release.
 - The December rubric does not require SVM. The repository preserves its
   earlier calibrated SVM reference run.
 - The owner supplied a December 15 submission date, no oral defense and
