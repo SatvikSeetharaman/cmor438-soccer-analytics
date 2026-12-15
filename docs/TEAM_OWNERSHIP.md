@@ -1,13 +1,11 @@
 # Team ownership
 
-The supplied repository owner is `SatvikSeetharaman`. The student should
-confirm with the instructor whether the project is individual or team-based
-and what review arrangements apply. No commitments are assigned to a person
-who has not accepted them.
+SatvikSeetharaman is the repository owner. The owner supplied the course
+rubric and instructor feedback, chose the project, reported reviewing
+almost all of it during development, and authorized the final merges.
+[Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
 
-The initial foundation is AI-assisted. Its observed integration decision was
-to share prior-date replay between model fitting and serving and to keep
-complete-season clustering retrospective. This allows one product with a
-strict prediction-time boundary. The initial maintenance scope is local and
-the repository owner can route future issues after ownership is confirmed.
-Record each genuine contribution, reviewer, and owned interface as it occurs.
+The implementation, experiments, notebooks, tests and documentation were
+AI-assisted. The course template and trusted-library comparisons are
+attributed. See the [assistance log](AI_ASSISTANCE_LOG.md) for work by date
+and the [final handoff](../FINAL_HANDOFF.md) for the integrated submission.

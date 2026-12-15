@@ -15,4 +15,4 @@ also includes a separate exploration of completed club-season profiles.
 - [Verification](ALGORITHM_VERIFICATION.md) ties the direct implementations
   to tests, trusted checks and applied notebooks.
 - [Operations](OPERATIONS.md) describes verification, diagnostics and recovery.
-- [Final handoff](../FINAL_HANDOFF.md) lists personal review, merge and submission steps.
+- [Final handoff](../FINAL_HANDOFF.md) records owner review, integration and submission steps.

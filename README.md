@@ -62,6 +62,8 @@ uv run dsm-project serve --artifact artifacts/football-project
 
 Open the [dashboard](http://127.0.0.1:8000/) or [OpenAPI](http://127.0.0.1:8000/docs)
 after starting the service. Choose a date and clubs from 2022–23 or 2023–24.
+Open files in `notebooks/` from VS Code or a Jupyter client and use **Run All**
+with the **DSM Project** kernel to display their tables and figures.
 The interface supports hypothetical pairings and labels clubs with no
 prior matches in the archive.
 
@@ -85,8 +87,9 @@ the 2023–24 validation fold. The completed final results are included in the
 repository. To rebuild the rollback bundle and preliminary scikit-learn
 experiments, repeat the experiment command with **--reference**.
 [Final-test protocol](docs/FINAL_TEST_PROTOCOL.md)
-The local checks and integration order are documented in the
-[submission handoff](FINAL_HANDOFF.md). [GitHub checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13/checks)
+The submission uses the public default branch `main`. The
+[submission handoff](FINAL_HANDOFF.md) records integration and verification.
+[Main integration checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/actions/runs/49098894006)
 
 ## Data and architecture
 
@@ -120,6 +123,9 @@ flowchart LR
 | tests and .github/workflows | Offline verification, clean environment and container checks |
 
 ## Notebook-to-algorithm map
+
+Notebook outputs are generated locally. The [notebook evidence index](notebooks/README.md)
+links each study to committed figures and results for review on GitHub.
 
 | Study | Algorithms and scientific question |
 | --- | --- |

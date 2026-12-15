@@ -1,13 +1,19 @@
 # Development progress
 
+## December 13 integration
+
+- The owner reports reviewing almost all of the project during development
+  and authorized both merges. [Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
+- PR #13 and PR #11 merged. Public default branch `main` passed
+  its quality run at `8b7f746`. [Main integration checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/actions/runs/49098894006)
+
 ## December 13 final evaluation
 
 - Ran the approved 2024–25 evaluation once at the frozen commit. Both
   baseline gains were positive and both paired intervals excluded zero.
 - Preserved the [report, plots and provenance](docs/evidence/final-2024-25/SUMMARY.md)
   and recorded calibration, margin bias and subgroup limitations.
-- Updated the reproduction path for a default-branch checkout after the
-  stacked PRs are merged. Personal review and integration remain pending.
+- Updated reproduction for a plain clone of the default branch.
 - Passed 185 tests, nine clean notebook kernels, lint, lockfile validation,
   build, CLI and API smoke checks. Verified the preserved outputs and
   frozen provenance directly without rerunning the final evaluation.
@@ -40,8 +46,8 @@
 - Re-downloaded six development files only. The closed 2024–25 path was
   tested with a mocked download. The real dry run used 2023–24.
 - [Final handoff](FINAL_HANDOFF.md) supersedes the November checkpoint.
-- Full local verification passed 178 tests. The integration branch is
-  pushed with [stacked draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
+- Full local verification passed 178 tests. The integration branch
+  was pushed with [stacked draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
 - The fresh clone reproduced candidate version
   `football-project-v1-868c65d0c070`. Quality checks for pushes and the PR,
   plus the template container health check, passed at `0ff90b9`.
@@ -53,7 +59,7 @@
   CLI auth. The authorized connection verified the repository and login.
 - Locked setup and original template verification passed. The untouched suite
   reported 63 passing tests, including the example and guided notebooks.
-- GitHub confirmed the existing origin is private. Work is on
+- In November the origin was private and work proceeded on
   `project/football-foundation`.
 - Downloaded and validated six pinned seasons, 2,280 fixtures. Saved the SHA-256
   manifest locally. The download excludes 2024–25.
@@ -71,8 +77,7 @@
   feature-order incident. The final local artifact is
   `football-reference-v1-f5a6e664a223`. The 70-test suite and Ruff passed.
 - [Morning handoff](MORNING_HANDOFF.md) links the GitHub work and reproduction
-  instructions. The next work is independent student implementation and
-  reviewed model selection. The November sprint kept 2024–25 outside development.
+  instructions as of November. That sprint kept 2024–25 outside development.
 - Pushed the workstream branch and opened
   [draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
   GitHub issues #7–10 track the foundation and follow-up work.

@@ -1,12 +1,23 @@
 # AI assistance log
 
+## December 14, 2026
+
+Codex audited the rubric evidence and reproduced the project from a fresh
+public clone, synchronized submission documentation, and improved notebook
+access to committed results. The December 13 entry records the owner's
+account of personal review and the merge decision.
+
 ## December 13, 2026
 
 The repository owner explicitly approved the frozen 2024–25 protocol. Codex
 ran the evaluation once, preserved the outputs and provenance, interpreted
 the results against the existing criteria, and verified and updated the
 repository documentation. The frozen models were not tuned or changed.
-Personal review and integration approval remain with the owner.
+The owner reports reviewing almost all of the project during development
+and explicitly authorized both merges. PR #13 and PR #11 then merged.
+This self-review record covers the owner's stated scope of review. Codex
+assisted with implementation, testing and documentation.
+[Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
 
 ## December 12, 2026
 
@@ -26,9 +37,8 @@ integration, tests, figures and documentation. The earlier course templates
 remain attributed. Trusted-library estimators are kept as controls.
 
 The repository owner selected the project, supplied the rubric and
-instructor feedback, and requested this sprint. No human code review,
-authorship claim, final evaluation or promotion is recorded for this work.
-The owner should record their personal review when it occurs.
+instructor feedback, and requested this sprint. The December 13 entry
+records the later owner review and integration decision.
 
 ## November 20, 2026
 
@@ -43,8 +53,5 @@ from scikit-learn. The mathematical learning material and tests are AI-assisted.
 The listed GitHub handle was supplied by the user. Git commits and the draft
 review are assisted work and do not establish independent student contribution
 or a peer review. The inherited registry contains a course-authored linear
-regression exemplar. This sprint introduces no entry claiming student
-authorship. Before submission, the student should reproduce and explain the
-data boundaries, independently write or reproduce estimators according to the
-instructor's policy, review each notebook, record actual contributions, and
-obtain the required reviews.
+regression exemplar. The December entries document AI assistance and the owner's later
+review under the supplied December rubric.
