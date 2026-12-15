@@ -1,10 +1,12 @@
-# Final handoff · December 13, 2026
+# Final handoff · December 14, 2026
 
 The single approved 2024–25 final evaluation is complete. The Football
 Intelligence Engine has ten required algorithm families, nine teaching
 notebooks, a versioned local API, and a historical matchup dashboard.
-The final report and provenance are included in the repository. Personal
-review and integration approval remain with the owner. The supplied
+The report and provenance are included on public default branch `main`.
+The owner reports reviewing almost all of the project during development
+and authorized both merges. [Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
+The supplied
 submission deadline is December 15, 2026. [Rubric audit](docs/RUBRIC_AUDIT.md) ·
 [Student review guide](STUDENT_REVIEW_GUIDE.md)
 
@@ -52,21 +54,23 @@ template, candidate and rollback API smoke checks. The published evidence
 matches the original outputs, with standard Git line endings for text.
 The model code, config, lockfile and notebook code cells match the frozen commit.
 
-## Personal review, merge and submission
+On December 14 a fresh public clone at `8b7f746` passed locked installation,
+kernel setup, package verification, Ruff, all 185 tests, the package
+build, the six-season development run, and all nine football notebooks
+from clean kernels. A headless browser loaded the dashboard, rendered a
+matchup and rejected duplicate clubs. The API passed its contract and
+rollback checks. The final reports and plots match the committed evidence,
+with the recorded hashes checked against the frozen Git revision. The
+final test was not run again.
 
-1. Review the implementation and notebook conclusions using the
-   [student review guide](STUDENT_REVIEW_GUIDE.md). Read the final test
-   diagnostics and the [AI assistance log](docs/AI_ASSISTANCE_LOG.md).
-   Record your genuine personal review and any questions.
-2. Review the result commit and checks on [draft PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13).
-   Once you approve integration, mark #13 ready and merge it into
-   `project/football-foundation`. Keep that branch until the next merge.
-3. Review the updated [draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11),
-   which targets `main` from `project/football-foundation`. Check its
-   updated diff and CI, mark it ready, then merge it into `main`.
-4. Confirm the default branch is `main`, the post-merge checks pass, and
-   the public README links to the final report, plots and JSON. Follow
-   the README from a plain clone. Create a tag or release only if
-   required by the course or separately approved.
-5. Submit the [GitHub repository URL](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics)
+## Integration and submission
+
+PR #13 merged into the foundation branch and PR #11 integrated the
+complete project at `8b7f746` on `main`. The post-merge quality run passed.
+[Merged PR #13](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13) · [Merged PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11) ·
+[Main integration checks](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/actions/runs/49098894006)
+
+1. Use the public default branch `main` for the submission. Confirm the
+   README and final evidence links render there.
+2. Submit the [GitHub repository URL](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics)
    through the course submission channel by **December 15, 2026**.

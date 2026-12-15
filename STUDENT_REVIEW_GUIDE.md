@@ -61,7 +61,11 @@ starts, and omitted lineup and injury data. Retrospective profile groups
 depend on scaling and density settings. A future project could predeclare
 a longer chronological comparison and richer pre-match features.
 
-## Personal review checklist
+## Review exercises
+
+The owner reports reviewing almost all of the project throughout development
+and authorized integration. This checklist remains a study aid.
+[Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
 
 - [ ] Trace one date through the replay and explain why same-day outcomes
   enter later features only.
@@ -73,4 +77,4 @@ a longer chronological comparison and richer pre-match features.
   unknown club history make sense for a historical matchup.
 - [ ] Review the [AI disclosure](docs/AI_ASSISTANCE_LOG.md), confirm which
   material you personally reviewed, and follow the
-  [submission handoff](FINAL_HANDOFF.md) for integration and submission.
+  [submission handoff](FINAL_HANDOFF.md) for the final GitHub submission.

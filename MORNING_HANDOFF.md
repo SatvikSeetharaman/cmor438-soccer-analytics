@@ -1,22 +1,23 @@
 # Morning handoff
 
-Historical November checkpoint. See the [December final handoff](FINAL_HANDOFF.md)
-for the current implementation, rubric status and submission workflow.
+This page records the November foundation work. The complete project now
+lives on public default branch `main` following the two December merges.
+The [final handoff](FINAL_HANDOFF.md) and [README](README.md) have the
+current verification, reproduction and submission instructions.
+[Owner review record](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/13#issuecomment-7670628419)
 
-The initial Football Intelligence Engine sprint is ready for review.
+The initial Football Intelligence Engine sprint prepared a reference product.
 The local demo compares historical Premier League matchups and shows
 three-way outcome probabilities, predicted home-minus-away goals, and
 both teams' prior form. It serves a scikit-learn reference bundle.
-The assignment still needs student-owned algorithm code and final review.
+The December sprint subsequently completed the ten required algorithm families.
 
 ## GitHub
 
-Work is on `project/football-foundation` in the existing
-[private repository](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics).
+The November work used `project/football-foundation`.
 The data boundary is commit `10d36b1` and the experiments are commit
 `9e57e01`. The local product is commit `f2b30f0`.
-Review and current GitHub Actions status are on
-[draft PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
+Its integration is recorded on [merged PR #11](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/pull/11).
 
 - [#7 Foundation](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/7)
 - [#8 Course scope and student implementations](https://github.com/SatvikSeetharaman/cmor438-soccer-analytics/issues/8)
@@ -31,29 +32,6 @@ Review and current GitHub Actions status are on
 3. [Professor meeting prep](docs/PROFESSOR_MEETING_PREP.md) for the scope,
    authorship, deadline, deployment and oral-defense questions.
 4. [Course requirements](docs/COURSE_REQUIREMENTS.md) for the evidence checklist.
-
-## Run and reproduce
-
-From the repository root, use the commands below. The archive is under
-`data/local/openfootball` and the build creates the ignored
-`artifacts/football-reference` directory.
-
-```sh
-uv sync --locked
-uv run python scripts/setup_project.py
-uv run python scripts/download_football.py
-uv run python scripts/run_football.py
-uv run python scripts/verify_football_notebooks.py
-uv run python scripts/smoke_football.py
-uv run dsm-project serve --artifact artifacts/football-reference
-```
-
-Open `http://127.0.0.1:8000/` for the UI or `http://127.0.0.1:8000/docs`
-for interactive API documentation. The server is launched on demand.
-The full local experiment report is `data/local/football-validation.json`.
-The [dataset card](docs/DATASET_CARD.md) records provenance and retrieval
-checksums. Use `--figures data/local/figures` with the notebook verifier to
-export the two main figures.
 
 ## What the evidence says
 
@@ -80,21 +58,7 @@ are confined to tests. For subsequent final-season results, see the
 - Real-data API and Chrome smoke tests exercised form selection and validation.
   Invalid requests logged 422 with request IDs. Reversed feature order
   triggered a startup rejection and the original bundle recovered.
-- The current evidence covers lawful data, point-in-time features, reusable
-  task code, preliminary experiments, a versioned reference artifact, local
-  product behavior, and an incident record. Student algorithms and their
-  reviews, a locked final-test protocol, student-model promotion, and
-  deployment with delayed quality monitoring remain open.
 
 The [AI assistance log](docs/AI_ASSISTANCE_LOG.md) describes the generated
 code, analysis and documentation. The [learning guide](docs/STUDENT_LEARNING_GUIDE.md)
 walks through Elo, regression and softmax and lists verification exercises.
-
-## Three next tasks
-
-1. Confirm course scope, AI authorship policy and individual or team review
-   expectations with Professor Dávila.
-2. Reproduce one lagged feature row by hand, then independently implement
-   and verify the first approved student estimator.
-3. Audit draw calibration and agree on acceptance and uncertainty rules.
-   The December sprint completed the [frozen final evaluation](docs/FINAL_EVALUATION.md).
